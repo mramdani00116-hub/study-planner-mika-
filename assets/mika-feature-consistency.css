@@ -1,0 +1,616 @@
+
+/* =============================================================================
+   MIKA FEATURE CONSISTENCY — analytics + pomodoro as visual reference
+   CSS-only presentation layer. No data, API, event handler or character logic.
+   ========================================================================== */
+
+:root {
+  --mika-ui-bg: #f3eefb;
+  --mika-ui-ink: #2e185f;
+  --mika-ui-muted: #75698f;
+  --mika-ui-border: #e9e1f5;
+  --mika-ui-panel: rgba(255,255,255,.90);
+  --mika-ui-panel-soft: #fbf9fe;
+  --mika-ui-purple: #8652ec;
+  --mika-ui-pink: #dc4fb2;
+  --mika-ui-gradient: linear-gradient(120deg, #8957f3 0%, #a24fe1 58%, #c04fd0 100%);
+  --mika-ui-shadow: 0 10px 30px rgba(75, 37, 133, .075);
+  --mika-ui-shadow-hover: 0 15px 34px rgba(75, 37, 133, .12);
+}
+
+/* Global canvas and page rhythm */
+body[data-page] {
+  background-color: var(--mika-ui-bg) !important;
+  color: var(--mika-ui-ink);
+}
+body[data-page] .main-content {
+  min-width: 0;
+}
+body[data-page] .topbar {
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px !important;
+}
+body[data-page] .topbar h1 {
+  margin: 0;
+  color: var(--mika-ui-ink) !important;
+  font-size: clamp(25px, 2.35vw, 36px) !important;
+  font-weight: 800 !important;
+  letter-spacing: -.9px !important;
+}
+body[data-page] .topbar p {
+  margin-top: 6px;
+  color: var(--mika-ui-muted) !important;
+  font-size: 13px !important;
+  line-height: 1.6;
+}
+body[data-page] .primary-btn,
+body[data-page] .primary-button,
+body[data-page] .btn-primary,
+body[data-page] .btn-start-timer,
+body[data-page] button.primary-button {
+  border: 0 !important;
+  border-radius: 16px !important;
+  background: var(--mika-ui-gradient) !important;
+  color: #fff !important;
+  font-weight: 800 !important;
+  box-shadow: 0 10px 24px rgba(137, 83, 232, .22) !important;
+}
+body[data-page] .primary-btn:hover,
+body[data-page] .primary-button:hover,
+body[data-page] .btn-primary:hover,
+body[data-page] .btn-start-timer:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px rgba(137, 83, 232, .28) !important;
+}
+body[data-page] .btn-secondary,
+body[data-page] .btn-reset-timer {
+  border: 1px solid #e2d5f4 !important;
+  border-radius: 15px !important;
+  background: #fff !important;
+  color: #7651bc !important;
+  font-weight: 700 !important;
+}
+
+/* Shared panel language: same white cards, borders and depth as Analytics/Pomodoro */
+body[data-page="dashboard"] .content-card,
+body[data-page="dashboard"] .stat-card,
+body[data-page="dashboard"] .focusmate-banner,
+body[data-page="tugas"] .filter-toolbar,
+body[data-page="tugas"] .task-card,
+body[data-page="jadwal"] .schedule-list-card,
+body[data-page="jadwal"] .schedule-row,
+body[data-page="pengaturan"] .settings-nav,
+body[data-page="pengaturan"] .settings-section {
+  border: 1px solid var(--mika-ui-border) !important;
+  border-radius: 24px !important;
+  box-shadow: var(--mika-ui-shadow) !important;
+}
+
+/* Dashboard: match Analytics card hierarchy and Pomodoro's purple accent */
+body[data-page="dashboard"] .focusmate-banner {
+  background: linear-gradient(125deg, #7e3fe0 0%, #6730c0 55%, #452080 100%) !important;
+  color: #fff;
+  padding: 26px 30px;
+  margin-bottom: 22px;
+}
+body[data-page="dashboard"] .focusmate-banner::before {
+  color: rgba(255,255,255,.10);
+}
+body[data-page="dashboard"] .banner-eyebrow {
+  color: rgba(255,255,255,.76);
+  letter-spacing: 1.15px;
+  font-size: 10px;
+  font-weight: 800;
+}
+body[data-page="dashboard"] .banner-greeting h2 {
+  color: #fff;
+  font-size: clamp(20px, 2vw, 27px);
+  font-weight: 800;
+}
+body[data-page="dashboard"] .banner-greeting p {
+  color: rgba(255,255,255,.84);
+}
+body[data-page="dashboard"] .banner-greeting .btn-quick-task {
+  border-radius: 14px;
+  color: #7443cf;
+  font-weight: 800;
+}
+body[data-page="dashboard"] .mini-calendar-widget {
+  border: 1px solid rgba(255,255,255,.32);
+  border-radius: 20px;
+  background: rgba(255,255,255,.15);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12);
+}
+body[data-page="dashboard"] .stats {
+  gap: 16px;
+  margin-bottom: 22px;
+}
+body[data-page="dashboard"] .stat-card {
+  min-height: 98px;
+  padding: 18px !important;
+  background: rgba(255,255,255,.9) !important;
+}
+body[data-page="dashboard"] .stat-card h3 {
+  color: var(--mika-ui-ink) !important;
+  font-size: 22px;
+  font-weight: 800;
+}
+body[data-page="dashboard"] .content-card {
+  padding: 21px !important;
+  background: var(--mika-ui-panel) !important;
+}
+body[data-page="dashboard"] .card-header {
+  margin-bottom: 14px;
+}
+body[data-page="dashboard"] .card-header h3 {
+  color: var(--mika-ui-ink);
+  font-size: 15px;
+  font-weight: 800;
+}
+body[data-page="dashboard"] .card-header a {
+  color: #8755e7;
+  font-size: 12px;
+  font-weight: 800;
+}
+body[data-page="dashboard"] .today-task-row,
+body[data-page="dashboard"] .schedule-item,
+body[data-page="dashboard"] .dashboard-task-row {
+  border: 1px solid #eee7f7;
+  border-radius: 15px;
+  background: #fbf9fe;
+}
+
+/* My Tasks: a clear toolbar panel and tidy task cards */
+body[data-page="tugas"] .filter-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 17px;
+  margin-bottom: 20px;
+  background: var(--mika-ui-panel) !important;
+}
+body[data-page="tugas"] .filter-toolbar input,
+body[data-page="tugas"] .filter-toolbar select {
+  min-height: 46px;
+  padding: 11px 15px;
+  border: 1px solid #e5daf3 !important;
+  border-radius: 14px !important;
+  background: #fbf9fe !important;
+  color: var(--mika-ui-ink) !important;
+  font: inherit;
+  font-size: 13px;
+}
+body[data-page="tugas"] .filter-toolbar input {
+  flex: 1 1 280px;
+}
+body[data-page="tugas"] .filter-toolbar select {
+  flex: 0 1 210px;
+}
+body[data-page="tugas"] .filter-toolbar input:focus,
+body[data-page="tugas"] .filter-toolbar select:focus {
+  border-color: #b99aef !important;
+  box-shadow: 0 0 0 3px rgba(134,82,236,.10);
+  outline: 0;
+}
+body[data-page="tugas"] #task-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+body[data-page="tugas"] #task-list > .task-card,
+body[data-page="tugas"] #task-list > .task-card-full {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  padding: 17px 18px;
+  margin: 0;
+  border: 1px solid var(--mika-ui-border) !important;
+  border-radius: 20px !important;
+  background: #fff !important;
+  box-shadow: var(--mika-ui-shadow) !important;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+body[data-page="tugas"] #task-list > .task-card:hover,
+body[data-page="tugas"] #task-list > .task-card-full:hover {
+  transform: translateY(-2px);
+  border-color: #d8c5f2 !important;
+  box-shadow: var(--mika-ui-shadow-hover) !important;
+}
+body[data-page="tugas"] .task-check {
+  display: grid;
+  place-items: center;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #ddcff2;
+  border-radius: 11px;
+  background: #f6f0fd;
+  color: #8553e4;
+  font-weight: 900;
+}
+body[data-page="tugas"] .task-info {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+body[data-page="tugas"] .task-info h3 {
+  margin: 0 0 4px;
+  color: var(--mika-ui-ink) !important;
+  font-size: 14px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+body[data-page="tugas"] .task-info p {
+  margin: 0 0 4px;
+  color: var(--mika-ui-muted) !important;
+  font-size: 12px;
+}
+body[data-page="tugas"] .task-info small {
+  color: #8a7da3 !important;
+  font-size: 11px;
+}
+body[data-page="tugas"] .status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+}
+body[data-page="tugas"] .status.pending {
+  background: #fff5e8;
+  color: #b97918;
+}
+body[data-page="tugas"] .status.completed {
+  background: #eaf8f1;
+  color: #159765;
+}
+body[data-page="tugas"] .edit-button {
+  min-height: 34px;
+  padding: 7px 12px;
+  border: 1px solid #e6dcf3;
+  border-radius: 11px;
+  background: #faf8fd;
+  color: #7651bc;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+body[data-page="tugas"] .edit-button:hover {
+  background: #f2ebfb;
+  border-color: #cdb8ef;
+}
+body[data-page="tugas"] #task-list:empty::after {
+  content: "Belum ada tugas yang ditampilkan.";
+  display: block;
+  padding: 30px;
+  border: 1px dashed #d9c9ef;
+  border-radius: 20px;
+  color: var(--mika-ui-muted);
+  text-align: center;
+}
+
+/* My Schedule: pill filters + one white schedule surface */
+body[data-page="jadwal"] .day-filter-chips {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  padding: 15px;
+  margin-bottom: 18px;
+  border: 1px solid var(--mika-ui-border);
+  border-radius: 22px;
+  background: rgba(255,255,255,.82);
+  box-shadow: var(--mika-ui-shadow);
+}
+body[data-page="jadwal"] .day-chip-btn {
+  min-height: 39px;
+  padding: 8px 16px;
+  border: 1px solid #e8def4 !important;
+  border-radius: 999px !important;
+  background: #fff !important;
+  color: #76678e !important;
+  font-size: 12px;
+  font-weight: 800;
+  transition: all .18s ease;
+}
+body[data-page="jadwal"] .day-chip-btn:hover {
+  border-color: #c7adef !important;
+  color: #8050dc !important;
+}
+body[data-page="jadwal"] .day-chip-btn.active {
+  border-color: transparent !important;
+  background: var(--mika-ui-gradient) !important;
+  color: #fff !important;
+  box-shadow: 0 7px 16px rgba(134,82,236,.20);
+}
+body[data-page="jadwal"] .schedule-list-card {
+  padding: 10px 18px;
+  background: var(--mika-ui-panel) !important;
+  overflow: hidden;
+}
+body[data-page="jadwal"] .schedule-row {
+  display: grid;
+  grid-template-columns: 82px minmax(0,1fr) auto;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 14px;
+  margin: 8px 0;
+  border: 1px solid #eee7f7;
+  border-radius: 16px;
+  background: #fbf9fe;
+  transition: border-color .18s ease, background .18s ease, transform .18s ease;
+}
+body[data-page="jadwal"] .schedule-row:hover {
+  border-color: #d8c5f2;
+  background: #fff;
+  transform: translateY(-1px);
+}
+body[data-page="jadwal"] .schedule-row > span:first-child {
+  display: inline-flex;
+  justify-content: center;
+  padding: 9px 10px;
+  border-radius: 12px;
+  background: #f1eafb;
+  color: #7e4bd8;
+  font-size: 13px;
+  font-weight: 900;
+}
+body[data-page="jadwal"] .schedule-row strong {
+  color: var(--mika-ui-ink);
+  font-size: 13px;
+  font-weight: 800;
+}
+body[data-page="jadwal"] .schedule-row small {
+  color: var(--mika-ui-muted) !important;
+  font-size: 11px;
+}
+body[data-page="jadwal"] .schedule-row .row-actions {
+  display: flex;
+  gap: 7px;
+}
+body[data-page="jadwal"] .schedule-row .btn-icon {
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  border: 1px solid #e9e0f4;
+  border-radius: 11px;
+  background: #fff;
+  color: #8054d4;
+  cursor: pointer;
+}
+body[data-page="jadwal"] .schedule-row .btn-icon.del {
+  color: #d94d70;
+}
+body[data-page="jadwal"] .schedule-row .btn-icon:hover {
+  background: #f4eefb;
+}
+
+/* Settings: navigation panel and stacked settings cards use the same surfaces */
+body[data-page="pengaturan"] .settings-layout {
+  display: grid;
+  grid-template-columns: minmax(210px, 250px) minmax(0,1fr);
+  align-items: start;
+  gap: 20px;
+}
+body[data-page="pengaturan"] .settings-nav {
+  display: flex !important;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  position: sticky;
+  top: 18px;
+  background: rgba(255,255,255,.88) !important;
+}
+body[data-page="pengaturan"] .settings-nav-item {
+  display: flex;
+  align-items: center;
+  min-height: 43px;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: 13px;
+  color: #75678e;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: background .18s ease, color .18s ease, border-color .18s ease;
+}
+body[data-page="pengaturan"] .settings-nav-item:hover,
+body[data-page="pengaturan"] .settings-nav-item.active {
+  border-color: #e8ddf5;
+  background: #f4effb;
+  color: #7d4bd9;
+}
+body[data-page="pengaturan"] .settings-section {
+  padding: 23px 24px;
+  margin-bottom: 17px;
+  background: var(--mika-ui-panel) !important;
+}
+body[data-page="pengaturan"] .settings-section h3 {
+  margin-bottom: 7px;
+  color: var(--mika-ui-ink) !important;
+  font-size: 16px;
+  font-weight: 800;
+}
+body[data-page="pengaturan"] .settings-section p.sec-desc {
+  margin-bottom: 18px;
+  color: var(--mika-ui-muted) !important;
+  font-size: 12px;
+  line-height: 1.6;
+}
+body[data-page="pengaturan"] .form-row {
+  margin-bottom: 15px;
+}
+body[data-page="pengaturan"] .form-row label,
+body[data-page="pengaturan"] .toggle-meta h4 {
+  color: #51416e !important;
+  font-size: 12px;
+  font-weight: 800;
+}
+body[data-page="pengaturan"] .form-row input,
+body[data-page="pengaturan"] .form-row select,
+body[data-page="pengaturan"] .form-row textarea {
+  min-height: 44px;
+  padding: 10px 13px;
+  border: 1px solid #e5daf3 !important;
+  border-radius: 13px !important;
+  background: #fbf9fe !important;
+  color: var(--mika-ui-ink) !important;
+  font-size: 12px;
+}
+body[data-page="pengaturan"] .form-row input:focus,
+body[data-page="pengaturan"] .form-row select:focus,
+body[data-page="pengaturan"] .form-row textarea:focus {
+  border-color: #b99aef !important;
+  box-shadow: 0 0 0 3px rgba(134,82,236,.10);
+}
+body[data-page="pengaturan"] .toggle-row {
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid #f0eaf7;
+}
+body[data-page="pengaturan"] .toggle-meta p {
+  color: var(--mika-ui-muted) !important;
+  font-size: 11px;
+  line-height: 1.55;
+}
+body[data-page="pengaturan"] .toggle-slider {
+  background: #e5dcf2 !important;
+}
+body[data-page="pengaturan"] .toggle-switch input:checked + .toggle-slider {
+  background: var(--mika-ui-gradient) !important;
+}
+
+/* Dialogs across task and schedule: align with the same panel style */
+body[data-page="tugas"] .modal-box,
+body[data-page="jadwal"] .modal-box {
+  width: min(560px, calc(100vw - 28px));
+  max-height: min(88vh, 820px);
+  overflow-y: auto;
+  padding: 26px;
+  border: 1px solid #e8def4 !important;
+  border-radius: 24px !important;
+  background: #fff !important;
+  box-shadow: 0 24px 60px rgba(46,24,95,.20) !important;
+}
+body[data-page="tugas"] .modal-box h2,
+body[data-page="jadwal"] .modal-box h2 {
+  color: var(--mika-ui-ink);
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 18px;
+}
+body[data-page="tugas"] .form-group label,
+body[data-page="jadwal"] .form-group label {
+  color: #55446f;
+  font-size: 12px;
+  font-weight: 800;
+}
+body[data-page="tugas"] .form-group input,
+body[data-page="tugas"] .form-group select,
+body[data-page="tugas"] .form-group textarea,
+body[data-page="jadwal"] .form-group input,
+body[data-page="jadwal"] .form-group select {
+  min-height: 44px;
+  border: 1px solid #e5daf3 !important;
+  border-radius: 13px !important;
+  background: #fbf9fe !important;
+  color: var(--mika-ui-ink) !important;
+}
+
+/* Responsive behavior — settings nav becomes a horizontal section scroller */
+@media (max-width: 900px) {
+  body[data-page="pengaturan"] .settings-layout {
+    grid-template-columns: minmax(0,1fr);
+  }
+  body[data-page="pengaturan"] .settings-nav {
+    position: static;
+    flex-direction: row;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: thin;
+  }
+  body[data-page="pengaturan"] .settings-nav-item {
+    flex: 0 0 auto;
+  }
+}
+@media (max-width: 768px) {
+  body[data-page] .topbar {
+    align-items: flex-start;
+  }
+  body[data-page] .topbar h1 {
+    font-size: clamp(21px, 6vw, 28px) !important;
+  }
+  body[data-page="dashboard"] .focusmate-banner {
+    padding: 21px;
+    border-radius: 22px !important;
+  }
+  body[data-page="dashboard"] .stats {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+  }
+  body[data-page="dashboard"] .dashboard-grid {
+    grid-template-columns: minmax(0,1fr);
+  }
+  body[data-page="tugas"] .filter-toolbar {
+    padding: 13px;
+    border-radius: 20px !important;
+  }
+  body[data-page="tugas"] .filter-toolbar input,
+  body[data-page="tugas"] .filter-toolbar select {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+  body[data-page="tugas"] #task-list > .task-card,
+  body[data-page="tugas"] #task-list > .task-card-full {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    padding: 15px;
+  }
+  body[data-page="tugas"] .task-info {
+    flex: 1 1 calc(100% - 50px);
+  }
+  body[data-page="tugas"] .status {
+    margin-left: 48px;
+  }
+  body[data-page="jadwal"] .day-filter-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 12px;
+    border-radius: 18px;
+    scrollbar-width: thin;
+  }
+  body[data-page="jadwal"] .day-chip-btn {
+    flex: 0 0 auto;
+  }
+  body[data-page="jadwal"] .schedule-row {
+    grid-template-columns: 64px minmax(0,1fr);
+    gap: 10px;
+    padding: 13px 10px;
+  }
+  body[data-page="jadwal"] .schedule-row .row-actions {
+    grid-column: 2;
+    justify-content: flex-start;
+  }
+  body[data-page="pengaturan"] .settings-section {
+    padding: 18px;
+    border-radius: 20px !important;
+  }
+  body[data-page="pengaturan"] .toggle-row {
+    align-items: flex-start;
+  }
+}
+@media (max-width: 420px) {
+  body[data-page="dashboard"] .stats {
+    grid-template-columns: minmax(0,1fr);
+  }
+  body[data-page="tugas"] .status {
+    margin-left: 0;
+  }
+  body[data-page="pengaturan"] .toggle-row {
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,102 @@
+/* Study Planner – Landing page */
+:root{
+  --ink:#140a30;
+  --ink-2:#1f1047;
+  --violet:#8b5cf6;
+  --violet-soft:#a78bfa;
+  --lav:#ddd1fa;
+  --pale:#f5f3ff;
+  --line:#e9e1f6;
+  --text:#2d185f;
+  --text-soft:#6f6591;
+  --pink:#f472b6;
+  --serif:"Manrope", sans-serif;
+  --sans:"Inter", sans-serif;
+  --edge:clamp(20px, 5vw, 72px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);color:var(--text);background:var(--pale);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1180px,100% - var(--edge)*2);margin-inline:auto}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 28px;border-radius:999px;font:600 15px/1 var(--sans);text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:transform .2s ease,background-color .2s ease,border-color .2s ease,box-shadow .2s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn-solid{background:#fff;color:var(--ink);box-shadow:0 10px 30px rgba(10,4,30,.35)}
+.btn-solid:hover{background:var(--pale)}
+.btn-ghost{color:#fff;border-color:rgba(255,255,255,.38);background:rgba(255,255,255,.04)}
+.btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.1)}
+.btn-sm{padding:10px 20px;font-size:14px}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;color:#fff;background:radial-gradient(120% 90% at 78% 12%,#2b1566 0%,var(--ink) 62%);overflow:hidden;isolation:isolate}
+.hero-fx{position:absolute;inset:0;z-index:-2}
+.hero-shade{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(20,10,48,.82) 0%,rgba(20,10,48,.55) 42%,rgba(20,10,48,0) 78%),linear-gradient(0deg,rgba(20,10,48,.7) 0%,rgba(20,10,48,0) 28%)}
+
+.nav{display:flex;align-items:center;justify-content:space-between;padding:clamp(18px,3vh,30px) var(--edge)}
+.brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font:600 17px/1 var(--sans);letter-spacing:.01em}
+.brand img{border-radius:10px}
+.nav-actions{display:flex;align-items:center;gap:22px}
+.nav-link{text-decoration:none;font-weight:500;font-size:15px;color:rgba(255,255,255,.8);background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .25s ease,color .2s ease;padding-bottom:3px}
+.nav-link:hover{color:#fff;background-size:100% 1.5px}
+
+.hero-inner{flex:1;display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,6vh,72px) var(--edge) clamp(56px,10vh,120px)}
+.hero-title{margin:0;max-width:15ch;font-family:var(--serif);font-weight:500;font-size:clamp(2.6rem,6.6vw,5.6rem);line-height:1.04;letter-spacing:-.022em;font-variation-settings:"opsz" 72;text-wrap:balance}
+.hero-sub{margin:clamp(22px,3.5vh,34px) 0 0;max-width:46ch;font-size:clamp(1rem,1.5vw,1.2rem);line-height:1.65;color:rgba(255,255,255,.8)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:clamp(28px,4.5vh,44px)}
+
+/* rough-notation targets: the title stays readable above the marks */
+.mark,.mark-u{position:relative;white-space:normal}
+.rough-annotation{z-index:0}
+
+/* single hero entrance, once, on load */
+[data-enter]{opacity:0;transform:translateY(14px);animation:enter .9s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:var(--d,0ms)}
+@keyframes enter{to{opacity:1;transform:none}}
+
+/* ---------- Features ---------- */
+.features{padding:clamp(72px,12vh,140px) 0 clamp(72px,12vh,140px)}
+.features-head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,5vw,80px);align-items:end;margin-bottom:clamp(36px,6vh,64px)}
+.features-head h2{margin:0;font-family:var(--serif);font-weight:500;font-size:clamp(2rem,4.2vw,3.4rem);line-height:1.08;letter-spacing:-.018em;color:var(--text);text-wrap:balance;max-width:18ch}
+.features-head p{margin:0;color:var(--text-soft);font-size:1.0625rem;max-width:40ch;justify-self:end}
+
+.feature-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.card{background:#fff;border:1px solid var(--line);border-radius:26px;padding:22px 22px 28px;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-3px);border-color:var(--lav);box-shadow:0 18px 40px rgba(109,67,209,.1)}
+.lottie{width:176px;height:176px;margin:0 0 18px -8px}
+.lottie svg{display:block}
+.card h3{margin:0 0 6px;font-family:var(--serif);font-weight:500;font-size:1.6rem;line-height:1.15;letter-spacing:-.01em;color:var(--text)}
+.card p{margin:0;color:var(--text-soft);font-size:.98rem;max-width:34ch}
+
+/* ---------- Closing ---------- */
+.closing{background:radial-gradient(100% 140% at 85% 0%,#2b1566 0%,var(--ink) 65%);color:#fff;padding:clamp(64px,11vh,120px) 0}
+.closing-inner{display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.closing h2{margin:0;font-family:var(--serif);font-weight:500;font-size:clamp(2rem,4.6vw,3.8rem);line-height:1.08;letter-spacing:-.02em;max-width:18ch}
+
+.footer{background:var(--ink);color:rgba(255,255,255,.55);font-size:14px;padding:0 0 28px}
+.footer .wrap{border-top:1px solid rgba(255,255,255,.12);padding-top:22px}
+
+/* ---------- Responsive ---------- */
+@media (max-width:980px){
+  .feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .features-head{grid-template-columns:1fr;align-items:start}
+  .features-head p{justify-self:start}
+}
+@media (max-width:620px){
+  .feature-grid{grid-template-columns:1fr}
+  .nav-link{display:none}
+  .hero-shade{background:linear-gradient(0deg,rgba(20,10,48,.8) 0%,rgba(20,10,48,.45) 60%,rgba(20,10,48,.35) 100%)}
+  .btn{padding:14px 24px}
+  .hero-cta .btn{flex:1 1 auto}
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  [data-enter]{opacity:1;transform:none;animation:none}
+  .btn,.card{transition:none}
+  .btn:hover,.card:hover{transform:none}
+}

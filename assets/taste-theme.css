@@ -1,0 +1,689 @@
+/* ==========================================================================
+   CORBEL DESIGN SYSTEM — Study Planner Mika
+   Clean editorial analytics aesthetic: crisp white cards, 1px hairline
+   borders, airy slate canvas, pill active states, and #19469a Ocean Blue.
+   ========================================================================== */
+
+:root {
+  /* Core Corbel Palette (Ocean Blue #19469a) */
+  --cb-primary: #19469a;
+  --cb-primary-hover: #14397f;
+  --cb-primary-ink: #113270;
+  --cb-primary-soft: #eef3fc;
+  --cb-primary-ring: rgba(25, 70, 154, 0.18);
+
+  --cb-bg: #f6f7f9;
+  --cb-well: #f0f2f5;
+  --cb-surface: #ffffff;
+  --cb-text: #0f172a;
+  --cb-muted: #64748b;
+  --cb-faint: #94a3b8;
+  --cb-line: #e6e8ec;
+  --cb-line-strong: #d5d9e0;
+
+  --cb-up: #15803d;
+  --cb-up-soft: #eaf7ee;
+  --cb-amber: #b45309;
+  --cb-amber-soft: #fef3c7;
+  --cb-rose: #be123c;
+  --cb-rose-soft: #ffe4e6;
+
+  --cb-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px -4px rgba(15, 23, 42, 0.05);
+  --cb-shadow-lift: 0 4px 10px rgba(15, 23, 42, 0.06), 0 12px 24px -8px rgba(15, 23, 42, 0.09);
+  --cb-pop: 0 0 0 1px var(--cb-line), 0 20px 50px -16px rgba(15, 23, 42, 0.22);
+
+  /* Compatibility aliases for existing page CSS */
+  --background: var(--cb-bg);
+  --muted: var(--cb-well);
+  --card: var(--cb-surface);
+  --foreground: var(--cb-text);
+  --muted-foreground: var(--cb-muted);
+  --border: var(--cb-line);
+  --sa-bg: var(--cb-bg);
+  --sa-surface: var(--cb-surface);
+  --sa-surface-2: var(--cb-well);
+  --sa-ink: var(--cb-text);
+  --sa-muted: var(--cb-muted);
+  --sa-border: var(--cb-line);
+  --sa-border-strong: var(--cb-line-strong);
+  --sa-primary: var(--cb-primary);
+  --sa-shadow: var(--cb-shadow);
+  --sa-shadow-hover: var(--cb-shadow-lift);
+  --primary: var(--cb-primary);
+  --primary-dark: var(--cb-primary-ink);
+}
+
+/* Clean Corbel canvas without decorative blobs */
+.cb-mesh { display: none !important; }
+
+/* ── Corbel Entrance Motion ────────────────────────────────────────────── */
+@keyframes cb-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cb-land {
+  animation: cb-card-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ── Global Base & Typography ──────────────────────────────────────────── */
+body[data-page],
+body[data-page] :is(p, span, a, button, input, select, textarea, label, li, td, th) {
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif !important;
+}
+
+body[data-page] {
+  background: var(--cb-bg) !important;
+  background-image: none !important;
+  color: var(--cb-text) !important;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  line-height: 1.55;
+  text-align: right !important;
+  overflow-x: clip;
+}
+
+body[data-page] :is(h1, h2, h3, h4, p, .topbar-title, .banner-greeting, .stat-card, .content-card, .journal-entry-card, .goal-card, .task-card, .task-card-full, .settings-section, .schedule-row) {
+  text-align: right !important;
+}
+
+body[data-page="dashboard"] 
+body[data-page] h1,
+body[data-page] h2,
+body[data-page] h3,
+body[data-page] h4 {
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif !important;
+  color: var(--cb-text) !important;
+  letter-spacing: -0.025em !important;
+  line-height: 1.2 !important;
+  font-weight: 700 !important;
+}
+
+body[data-page] .journal-entry-card h3,
+body[data-page] .content-card h3,
+body[data-page] .goal-card h3 {
+  font-weight: 600 !important;
+  letter-spacing: -0.015em !important;
+}
+
+body[data-page] .timer-digits,
+body[data-page] #dashPomodoroDigits,
+body[data-page] .mini-cal-day,
+body[data-page] .schedule-time,
+body[data-page] .timer-cycle,
+body[data-page] .stat-value,
+body[data-page] .stat-card h3 {
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif !important;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em !important;
+}
+
+/* ── Corbel Sidebar (Docked Crisp White Rail + Pill Active State) ──────── */
+@media (min-width: 769px) {
+  body[data-page] .sidebar {
+    margin: 0 !important;
+    height: 100vh !important;
+    border-radius: 0 !important;
+    background: var(--cb-surface) !important;
+    border-right: 1px solid var(--cb-line) !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+}
+
+@media (max-width: 768px) {
+  body[data-page] .sidebar {
+    background: var(--cb-surface) !important;
+    border-right: 1px solid var(--cb-line) !important;
+  }
+}
+
+body[data-page] .sidebar .site-logo {
+  background: var(--cb-primary) !important;
+  color: #ffffff !important;
+  border-radius: 10px !important;
+  border: none !important;
+}
+
+body[data-page] .sidebar .logo-text {
+  color: var(--cb-text) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.03em;
+}
+
+body[data-page] .sidebar .logo-badge,
+body[data-page] .sidebar .logo-sub,
+body[data-page] .sidebar .sidebar-heading {
+  color: var(--cb-faint) !important;
+}
+
+body[data-page] .sidebar .menu-item {
+  position: relative;
+  border-radius: 10px !important;
+  color: var(--cb-muted) !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  padding: 9px 12px !important;
+  transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease !important;
+}
+
+body[data-page] .sidebar .menu-item:hover {
+  color: var(--cb-text) !important;
+  background: var(--cb-well) !important;
+}
+
+body[data-page] .sidebar .menu-item.active {
+  background: var(--cb-primary-soft) !important;
+  color: var(--cb-primary-ink) !important;
+  border-color: rgba(25, 70, 154, 0.14) !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+
+body[data-page] .sidebar .menu-item.active::before {
+  display: none !important;
+}
+
+body[data-page] .sidebar .menu-icon {
+  background: transparent !important;
+  color: inherit !important;
+  border: none !important;
+}
+
+body[data-page] .sidebar .menu-item.active .menu-icon {
+  color: var(--cb-primary) !important;
+}
+
+body[data-page] .sidebar .menu-logout {
+  color: var(--cb-rose) !important;
+}
+
+body[data-page] .sidebar .menu-logout:hover {
+  background: var(--cb-rose-soft) !important;
+}
+
+/* ── Corbel Topbar ─────────────────────────────────────────────────────── */
+body[data-page] .topbar {
+  background: var(--cb-surface) !important;
+  border: 1px solid var(--cb-line) !important;
+  border-radius: 16px !important;
+  padding: 14px 20px !important;
+  margin-bottom: 18px !important;
+  box-shadow: var(--cb-shadow) !important;
+}
+
+body[data-page] .topbar h1,
+body[data-page] .topbar-title h1 {
+  font-size: clamp(22px, 2vw, 28px) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.03em !important;
+}
+
+body[data-page] .topbar p {
+  color: var(--cb-muted) !important;
+}
+
+body[data-page] .theme-toggle {
+  background: var(--cb-well) !important;
+  border: 1px solid var(--cb-line) !important;
+  color: var(--cb-text) !important;
+  border-radius: 10px !important;
+  height: 38px !important;
+  padding: 0 14px !important;
+  box-shadow: none !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+}
+
+body[data-page] .theme-toggle:hover {
+  background: var(--cb-primary-soft) !important;
+  border-color: rgba(25, 70, 154, 0.25) !important;
+  color: var(--cb-primary-ink) !important;
+}
+
+/* ── Corbel Cards (Crisp #ffffff, 16px Radius, 1px Hairline Border) ─────── */
+body[data-page] .stat-card,
+body[data-page] .content-card,
+body[data-page] .goal-card,
+body[data-page] .journal-entry-card,
+body[data-page] .task-card,
+body[data-page] .task-card-full,
+body[data-page] .settings-nav,
+body[data-page] .settings-section,
+body[data-page] .pomodoro-tasks-card,
+body[data-page] .pomodoro-center-card,
+body[data-page] .pomodoro-stats-card,
+body[data-page] .schedule-row {
+  background: var(--cb-surface) !important;
+  border: 1px solid var(--cb-line) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--cb-shadow) !important;
+  backdrop-filter: none !important;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.2s ease !important;
+}
+
+body[data-page] .stat-card:hover,
+body[data-page] .goal-card:hover,
+body[data-page] .journal-entry-card:hover,
+body[data-page] .task-card:hover,
+body[data-page] .task-card-full:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: var(--cb-shadow-lift) !important;
+  border-color: var(--cb-line-strong) !important;
+}
+
+/* Corbel Uniform Stat Cards + Subtle Accent Highlight on 1st Card */
+body[data-page="dashboard"] .stats .stat-card:first-child {
+  background: var(--cb-surface) !important;
+  border-color: rgba(25, 70, 154, 0.28) !important;
+  color: var(--cb-text) !important;
+  box-shadow: var(--cb-shadow) !important;
+}
+
+body[data-page="dashboard"] .stats .stat-card:first-child h2,
+body[data-page="dashboard"] .stats .stat-card:first-child h3,
+body[data-page="dashboard"] .stats .stat-card:first-child .stat-value {
+  color: var(--cb-text) !important;
+}
+
+body[data-page="dashboard"] .stats .stat-card:first-child p,
+body[data-page="dashboard"] .stats .stat-card:first-child span {
+  color: var(--cb-muted) !important;
+}
+
+body[data-page="dashboard"] .stats .stat-card:first-child .stat-icon {
+  background: var(--cb-primary) !important;
+  color: #ffffff !important;
+  border-radius: 10px !important;
+}
+
+body[data-page] .stats .stat-card:not(:first-child) .stat-icon,
+body[data-page]:not([data-page="dashboard"]) .stats .stat-card .stat-icon {
+  background: var(--cb-primary-soft) !important;
+  color: var(--cb-primary) !important;
+  border-radius: 10px !important;
+}
+
+/* ── Corbel Editorial Hero Banner (Dashboard) ──────────────────────────── */
+body[data-page="dashboard"] .focusmate-banner {
+  position: relative;
+  background: linear-gradient(135deg, #ffffff 0%, #f1f5fc 100%) !important;
+  color: var(--cb-text) !important;
+  border: 1px solid rgba(25, 70, 154, 0.18) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--cb-shadow) !important;
+  overflow: hidden;
+}
+
+body[data-page="dashboard"] .focusmate-banner::after {
+  display: none !important;
+}
+
+body[data-page="dashboard"] .focusmate-banner .banner-eyebrow {
+  color: var(--cb-primary) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em !important;
+}
+
+body[data-page="dashboard"] .focusmate-banner h2 {
+  color: var(--cb-text) !important;
+}
+
+body[data-page="dashboard"] .focusmate-banner p {
+  color: var(--cb-muted) !important;
+}
+
+body[data-page="dashboard"] .focusmate-banner .banner-btn,
+body[data-page="dashboard"] .focusmate-banner .btn-quick-task,
+body[data-page] .btn-mika-quick {
+  background: var(--cb-primary) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+
+body[data-page="dashboard"] .focusmate-banner .banner-btn:hover,
+body[data-page="dashboard"] .focusmate-banner .btn-quick-task:hover,
+body[data-page] .btn-mika-quick:hover {
+  background: var(--cb-primary-hover) !important;
+  color: #ffffff !important;
+}
+
+body[data-page="dashboard"] .mini-calendar-widget {
+  background: var(--cb-surface) !important;
+  border: 1px solid var(--cb-line) !important;
+  border-radius: 14px !important;
+  color: var(--cb-text) !important;
+  box-shadow: var(--cb-shadow) !important;
+}
+
+body[data-page="dashboard"] .mini-cal-header,
+body[data-page="dashboard"] .mini-cal-day {
+  color: var(--cb-text) !important;
+}
+
+body[data-page="dashboard"] .mini-cal-weekdays span {
+  color: var(--cb-muted) !important;
+}
+
+body[data-page="dashboard"] .mini-cal-day.today {
+  background: var(--cb-primary) !important;
+  color: #ffffff !important;
+  border-radius: 8px !important;
+  font-weight: 700 !important;
+}
+
+body[data-page="dashboard"] .donut-fill { stroke: var(--cb-primary) !important; }
+body[data-page="dashboard"] .donut-bg { stroke: var(--cb-well) !important; }
+body[data-page="dashboard"] .card-header a { color: var(--cb-primary) !important; font-weight: 600; }
+body[data-page="dashboard"] #dashPomodoroDigits { color: var(--cb-text) !important; }
+body[data-page="dashboard"] #dashPomodoroSubtitle { color: var(--cb-muted) !important; }
+
+/* ── Corbel Buttons ────────────────────────────────────────────────────── */
+body[data-page] .primary-button,
+body[data-page] .btn-start-timer {
+  background: var(--cb-primary) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  font-weight: 600 !important;
+  height: 40px !important;
+  padding: 0 18px !important;
+  transition: background-color 0.18s ease, transform 0.18s ease !important;
+}
+
+body[data-page] .primary-button:hover,
+body[data-page] .btn-start-timer:hover {
+  background: var(--cb-primary-hover) !important;
+  transform: translateY(-1px) !important;
+}
+
+body[data-page] .secondary-button,
+body[data-page] .btn-reset-timer,
+body[data-page] .alarm-pill-btn {
+  background: var(--cb-surface) !important;
+  color: var(--cb-text) !important;
+  border: 1px solid var(--cb-line-strong) !important;
+  box-shadow: none !important;
+  border-radius: 10px !important;
+  font-weight: 500 !important;
+}
+
+body[data-page] .secondary-button:hover,
+body[data-page] .btn-reset-timer:hover,
+body[data-page] .alarm-pill-btn:hover {
+  background: var(--cb-well) !important;
+}
+
+/* ── Pomodoro ──────────────────────────────────────────────────────────── */
+body[data-page="pomodoro"] .pomodoro-tabs {
+  background: var(--cb-well) !important;
+  border: 1px solid var(--cb-line) !important;
+  border-radius: 12px !important;
+  padding: 4px !important;
+}
+
+body[data-page="pomodoro"] .pomodoro-tab-btn {
+  color: var(--cb-muted) !important;
+  border-radius: 8px !important;
+}
+
+body[data-page="pomodoro"] .pomodoro-tab-btn.active {
+  background: var(--cb-surface) !important;
+  color: var(--cb-primary) !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08) !important;
+  font-weight: 600 !important;
+}
+
+body[data-page="pomodoro"] .timer-bg-ring { stroke: var(--cb-well) !important; }
+body[data-page="pomodoro"] .timer-progress-ring { stroke: var(--cb-primary) !important; }
+body[data-page="pomodoro"] .timer-cycle,
+body[data-page="pomodoro"] .stat-pill-val,
+body[data-page="pomodoro"] #taskFocusCount { color: var(--cb-primary) !important; }
+
+body[data-page="pomodoro"] .task-focus-item,
+body[data-page="pomodoro"] .stat-pill-row,
+body[data-page="pomodoro"] .pomodoro-stats-card div[style*="dashed"] {
+  background: var(--cb-well) !important;
+  border: 1px solid var(--cb-line) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+
+body[data-page="pomodoro"] .task-focus-item.active {
+  background: var(--cb-primary-soft) !important;
+  border-color: rgba(25, 70, 154, 0.35) !important;
+}
+
+/* ── Inputs, Chips, Progress & Settings ────────────────────────────────── */
+body[data-page] input[type="text"],
+body[data-page] input[type="email"],
+body[data-page] input[type="number"],
+body[data-page] input[type="date"],
+body[data-page] input[type="time"],
+body[data-page] select,
+body[data-page] textarea,
+body[data-page] .form-input,
+body[data-page] .form-select {
+  background: var(--cb-surface) !important;
+  border: 1px solid var(--cb-line-strong) !important;
+  border-radius: 10px !important;
+  color: var(--cb-text) !important;
+  box-shadow: none !important;
+}
+
+body[data-page] input:focus,
+body[data-page] select:focus,
+body[data-page] textarea:focus {
+  border-color: var(--cb-primary) !important;
+  box-shadow: 0 0 0 3px var(--cb-primary-ring) !important;
+}
+
+body[data-page="pengaturan"] .settings-nav-item { border-radius: 10px !important; }
+body[data-page="pengaturan"] .settings-nav-item.active {
+  background: var(--cb-primary-soft) !important;
+  color: var(--cb-primary-ink) !important;
+  font-weight: 600 !important;
+}
+body[data-page="pengaturan"] input:checked + .toggle-slider { background: var(--cb-primary) !important; }
+
+body[data-page] .chip-subject,
+body[data-page] .chip-primary,
+body[data-page] .badge-purple {
+  background: var(--cb-primary-soft) !important;
+  color: var(--cb-primary-ink) !important;
+  border: 1px solid rgba(25, 70, 154, 0.14) !important;
+  border-radius: 999px !important;
+}
+
+body[data-page] .day-chip-btn.active {
+  background: var(--cb-primary) !important;
+  color: #ffffff !important;
+  border-radius: 10px !important;
+}
+
+body[data-page] .progress-bar-fill,
+body[data-page] .goal-progress-fill {
+  background: var(--cb-primary) !important;
+}
+
+body[data-page] .journal-takeaway-box {
+  background: var(--cb-well) !important;
+  border-left: none !important;
+  border-right: 3px solid var(--cb-primary) !important;
+  color: var(--cb-text) !important;
+  border-radius: 10px 0 0 10px !important;
+  text-align: right !important;
+}
+
+/* ── Mika AI Chat Container (Corbel Style, Character/Live2D Untouched) ── */
+.mika-widget .mika-chat-launcher {
+  background: var(--cb-primary) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  border-radius: 999px !important;
+  box-shadow: var(--cb-pop) !important;
+}
+
+.mika-widget .mika-chat-launcher__icon {
+  background: #ffffff !important;
+  color: var(--cb-primary) !important;
+}
+
+.mika-widget .mika-chat-window {
+  background: var(--cb-surface) !important;
+  border: 1px solid var(--cb-line) !important;
+  border-radius: 18px !important;
+  box-shadow: var(--cb-pop) !important;
+}
+
+.mika-widget .mika-scallop-topbar {
+  background: var(--cb-surface) !important;
+  border-bottom: 1px solid var(--cb-line) !important;
+}
+
+.mika-widget .mika-badge-pink {
+  background: var(--cb-primary-soft) !important;
+  color: var(--cb-primary-ink) !important;
+  border: none !important;
+  border-radius: 999px !important;
+}
+
+.mika-widget .mika-chat-hero {
+  background: var(--cb-well) !important;
+}
+
+.mika-widget .mika-chat-messages {
+  background: var(--cb-surface) !important;
+  scrollbar-color: var(--cb-line-strong) transparent !important;
+}
+
+.mika-widget .mika-message.user,
+.mika-widget .mika-message--user {
+  background: var(--cb-primary) !important;
+  color: #ffffff !important;
+  border-radius: 14px 14px 4px 14px !important;
+}
+
+.mika-widget .mika-message.assistant,
+.mika-widget .mika-message--assistant,
+.mika-widget .mika-speech-card {
+  background: var(--cb-well) !important;
+  border: 1px solid var(--cb-line) !important;
+  color: var(--cb-text) !important;
+  border-radius: 14px 14px 14px 4px !important;
+  box-shadow: none !important;
+}
+
+.mika-widget .mika-message--assistant::before { color: var(--cb-primary) !important; }
+.mika-widget .mika-speech-badge { background: var(--cb-primary-soft) !important; color: var(--cb-primary-ink) !important; border: none !important; }
+
+.mika-widget .mika-chat-expression-row,
+.mika-widget .mika-chat-quick,
+.mika-widget .mika-bottom-bar-wrapper {
+  background: var(--cb-surface) !important;
+  border-color: var(--cb-line) !important;
+}
+
+.mika-widget .mika-chat-quick button,
+.mika-widget .mika-chat-expression-row button {
+  background: var(--cb-well) !important;
+  border: 1px solid var(--cb-line) !important;
+  color: var(--cb-text) !important;
+  border-radius: 8px !important;
+}
+
+.mika-widget .mika-chat-quick button:hover,
+.mika-widget .mika-chat-expression-row button:hover,
+.mika-widget .mika-chat-expression-row button[aria-pressed="true"] {
+  background: var(--cb-primary-soft) !important;
+  border-color: rgba(25, 70, 154, 0.35) !important;
+  color: var(--cb-primary-ink) !important;
+}
+
+.mika-widget .mika-chat-composer {
+  background: var(--cb-well) !important;
+  border: 1px solid var(--cb-line-strong) !important;
+  border-radius: 12px !important;
+}
+
+.mika-widget .mika-chat-composer:focus-within {
+  border-color: var(--cb-primary) !important;
+  background: var(--cb-surface) !important;
+}
+
+.mika-widget .mika-chat-voice,
+.mika-widget .mika-btn-send {
+  background: var(--cb-primary) !important;
+  color: #ffffff !important;
+}
+
+/* ── Corbel Dark Mode (Slate Charcoal + #19469a / #5b8def Accent) ───────── */
+body[data-page][data-theme="dark"] {
+  --cb-bg: #0b0d11;
+  --cb-well: #12151c;
+  --cb-surface: #181c25;
+  --cb-text: #f1f5f9;
+  --cb-muted: #94a3b8;
+  --cb-faint: #64748b;
+  --cb-line: #262b36;
+  --cb-line-strong: #323947;
+  --cb-primary: #3b6fd4;
+  --cb-primary-hover: #4e80e0;
+  --cb-primary-ink: #dbeafe;
+  --cb-primary-soft: rgba(59, 111, 212, 0.16);
+  --cb-primary-ring: rgba(59, 111, 212, 0.28);
+  --cb-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 20px -8px rgba(0, 0, 0, 0.55);
+  --cb-shadow-lift: 0 4px 16px rgba(0, 0, 0, 0.65);
+  --cb-pop: 0 0 0 1px var(--cb-line), 0 24px 60px -20px rgba(0, 0, 0, 0.8);
+}
+
+body[data-page][data-theme="dark"] .focusmate-banner {
+  background: linear-gradient(135deg, #181c25 0%, #162033 100%) !important;
+  border-color: #263147 !important;
+}
+
+body[data-page][data-theme="dark"] .mika-widget .mika-chat-window,
+body[data-page][data-theme="dark"] .mika-widget .mika-scallop-topbar,
+body[data-page][data-theme="dark"] .mika-widget .mika-chat-messages,
+body[data-page][data-theme="dark"] .mika-widget .mika-chat-expression-row,
+body[data-page][data-theme="dark"] .mika-widget .mika-chat-quick,
+body[data-page][data-theme="dark"] .mika-widget .mika-bottom-bar-wrapper {
+  background: #181c25 !important;
+  border-color: #262b36 !important;
+}
+
+body[data-page][data-theme="dark"] .mika-widget .mika-chat-hero,
+body[data-page][data-theme="dark"] .mika-widget .mika-message--assistant,
+body[data-page][data-theme="dark"] .mika-widget .mika-chat-composer {
+  background: #12151c !important;
+  color: #f1f5f9 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cb-land { animation: none !important; }
+}
+
+
+
+/* Dashboard greeting: align content to the left */
+.banner-greeting {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  text-align: left !important;
+  margin-left: 0 !important;
+  margin-right: auto !important;
+  width: 100%;
+}

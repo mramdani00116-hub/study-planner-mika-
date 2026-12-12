@@ -1,0 +1,4 @@
+Extract the original schoolgirl_tona_Live2D folder from schoolgirl_tona_Live2D.zip into assets/live2d/.
+It should contain schoolgirl_tona.moc3, schoolgirl_tona.4096/texture_00.png, exp/, physics, cdi3 and vtube files.
+Keep this patched file: schoolgirl_tona.web.model3.json. The widget loads this web-compatible model settings file.
+Replace texture_00.png with the recolored texture supplied in Mika_Tona_Lavender_Color_Patch.zip if desired.

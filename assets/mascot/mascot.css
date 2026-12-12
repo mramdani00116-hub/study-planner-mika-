@@ -1,0 +1,610 @@
+/* ==========================================================================
+   MIKA CHAT — LIVE2D COMPANION & ANIME THEME STYLES
+   Visual: Anime aesthetic matching the purple hair & pastel pink character theme
+   ========================================================================== */
+
+.mika-widget {
+  --mika-purple: #8b5cf6;
+  --mika-purple-dark: #6d28d9;
+  --mika-purple-deep: #4c1d95;
+  --mika-pink: #f472b6;
+  --mika-pink-deep: #ec4899;
+  --mika-pastel-bg: #fdf2f8;
+  --mika-ink: #2e1065;
+  --mika-muted: #8b5cf6;
+
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1200;
+  color: var(--mika-ink);
+  font-family: "Inter", -apple-system, sans-serif;
+  pointer-events: none;
+}
+.mika-widget *, .mika-widget *::before, .mika-widget *::after { box-sizing: border-box; }
+
+/* ── Launcher Pill ──────────────────────────────────────────────────── */
+.mika-chat-launcher {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 6px 18px 6px 8px;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  border-radius: 999px;
+  color: #fff;
+  background: linear-gradient(135deg, #a855f7 0%, #7c3aed 50%, #6d28d9 100%);
+  box-shadow: 0 12px 35px rgba(109, 40, 217, 0.32), 0 2px 8px rgba(76, 29, 149, 0.15);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform 0.24s ease, box-shadow 0.24s ease, opacity 0.2s ease;
+}
+.mika-chat-launcher:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 16px 40px rgba(109, 40, 217, 0.4);
+}
+.mika-chat-launcher__icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  color: #7c3aed;
+  background: linear-gradient(145deg, #ffffff, #ede9fe);
+  font-size: 20px;
+  font-weight: 800;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.9);
+}
+.mika-chat-launcher__label {
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+.mika-chat-launcher__dot {
+  position: absolute;
+  top: 5px;
+  right: 8px;
+  width: 10px;
+  height: 10px;
+  border: 2px solid #7c3aed;
+  border-radius: 50%;
+  background: #34d399;
+}
+.mika-chat-launcher__spark {
+  position: absolute;
+  top: -8px;
+  left: 28px;
+  color: #fde047;
+  font-size: 17px;
+  animation: mika-sparkle 3.5s ease-in-out infinite;
+}
+.mika-widget.is-open .mika-chat-launcher {
+  opacity: 0;
+  transform: translateY(8px) scale(0.94);
+  pointer-events: none;
+}
+
+/* ── Main Chat Window ───────────────────────────────────────────────── */
+.mika-chat-window {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  width: min(440px, calc(100vw - 28px));
+  height: min(720px, calc(100dvh - 36px));
+  min-height: 480px;
+  overflow: hidden;
+  border: 1.5px solid rgba(244, 114, 182, 0.35);
+  border-radius: 28px;
+  background: #ffffff;
+  box-shadow: 0 25px 75px rgba(76, 29, 149, 0.28), 0 4px 18px rgba(0, 0, 0, 0.08);
+  pointer-events: auto;
+  transform-origin: bottom right;
+  animation: mika-window-in 0.28s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+.mika-chat-window[hidden] { display: none !important; }
+
+/* ── Scalloped Cloud Topbar (Anime Cute Header) ──────────────────────── */
+.mika-scallop-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: #ffffff;
+  border-bottom: 1.5px dashed #fbcfe8;
+  position: relative;
+  z-index: 10;
+}
+.mika-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.mika-top-btn {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #fdf2f8;
+  border: 1px solid #fbcfe8;
+  color: #db2777;
+  font-size: 13px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.mika-top-btn:hover {
+  background: #fce7f3;
+  transform: scale(1.1);
+}
+.mika-badge-pink {
+  display: inline-block;
+  padding: 4px 14px;
+  background: linear-gradient(135deg, #f472b6, #ec4899);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  border-radius: 999px;
+  letter-spacing: 0.5px;
+  box-shadow: 0 2px 8px rgba(236, 72, 153, 0.25);
+}
+.mika-chat-close {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 50%;
+  color: #9d174d;
+  background: #fce7f3;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.mika-chat-close:hover {
+  background: #f43f5e;
+  color: #ffffff;
+}
+
+/* ── Live2D Hero with Kawaii Patterned Background ────────────────────── */
+.mika-chat-hero {
+  position: relative;
+  flex: 0 0 260px;
+  min-height: 220px;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 50% 25%, rgba(255, 255, 255, 0.95) 0%, rgba(253, 242, 248, 0.8) 45%, transparent 75%),
+    linear-gradient(160deg, #fce7f3 0%, #ede9fe 50%, #fbcfe8 100%);
+}
+
+/* Floating anime patterns: Stars, Crosses, Circles, Waves */
+.mika-hero-pattern {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.mika-hero-pattern span {
+  position: absolute;
+  color: rgba(244, 114, 182, 0.45);
+  font-weight: 800;
+  user-select: none;
+}
+.p1 { top: 12%; left: 8%; font-size: 18px; color: rgba(168, 85, 247, 0.5); }
+.p2 { top: 20%; right: 10%; font-size: 16px; color: rgba(244, 114, 182, 0.55); }
+.p3 { bottom: 25%; left: 12%; font-size: 22px; color: rgba(236, 72, 153, 0.4); }
+.p4 { bottom: 18%; right: 14%; font-size: 15px; color: rgba(147, 51, 234, 0.4); }
+.p5 { top: 48%; left: 4%; font-size: 13px; color: rgba(244, 114, 182, 0.4); }
+.p6 { top: 35%; right: 6%; font-size: 14px; color: rgba(168, 85, 247, 0.4); }
+
+.mika-live2d-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: auto;
+  opacity: 0;
+  transition: opacity 0.65s ease;
+}
+.mika-live2d-stage canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  background: transparent !important;
+}
+.mika-widget.is-live2d-ready .mika-live2d-stage { opacity: 1; }
+.mika-widget.is-live2d-ready .mika-chat-hero__fallback { opacity: 0; visibility: hidden; }
+
+.mika-chat-hero__wash {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 65%, rgba(253, 242, 248, 0.85) 100%);
+}
+
+.mika-chat-hero__caption {
+  position: absolute;
+  left: 14px;
+  bottom: 8px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  pointer-events: none;
+}
+.mika-chat-hero__hello {
+  color: #4c1d95;
+  font-size: 12.5px;
+  font-weight: 800;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.9);
+}
+.mika-chat-hero__status {
+  color: #9d174d;
+  font-size: 10.5px;
+  font-weight: 600;
+}
+.mika-chat-hero__fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #7c3aed;
+  font-size: 12px;
+  transition: opacity 0.35s ease;
+}
+.mika-chat-hero__fallback-mark {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 20px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #a855f7, #ec4899);
+  font-size: 28px;
+  font-weight: 800;
+  box-shadow: 0 8px 24px rgba(168, 85, 247, 0.3);
+}
+
+/* ── Chat Messages Container ────────────────────────────────────────── */
+.mika-chat-messages {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 80px;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 12px 14px;
+  background: linear-gradient(180deg, #ffffff 0%, #faf5ff 100%);
+  scrollbar-width: thin;
+  scrollbar-color: #fbcfe8 transparent;
+}
+
+/* Speech Card (like Image 3) */
+.mika-speech-card {
+  position: relative;
+  background: #ffffff;
+  border: 1.5px solid #fbcfe8;
+  border-radius: 18px;
+  padding: 14px 16px;
+  box-shadow: 0 6px 16px rgba(244, 114, 182, 0.12);
+  margin-bottom: 4px;
+}
+.mika-speech-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #f472b6, #ec4899);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+.mika-speech-text {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #2e1065;
+}
+
+.mika-message {
+  position: relative;
+  max-width: 84%;
+  padding: 10px 14px;
+  border-radius: 16px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  animation: mika-message-in 0.22s ease-out both;
+}
+.mika-message.user,
+.mika-message--user {
+  align-self: flex-end;
+  color: #ffffff;
+  background: linear-gradient(135deg, #6d59c9, #5E4DB2);
+  border-bottom-right-radius: 4px;
+  box-shadow: 0 4px 14px rgba(94, 77, 178, 0.22);
+}
+.mika-message.assistant,
+.mika-message--assistant {
+  align-self: flex-start;
+  color: #1e2337;
+  background: #ffffff;
+  border: 1px solid #e6dff5;
+  border-bottom-left-radius: 4px;
+  box-shadow: 0 4px 12px rgba(45, 33, 71, 0.05);
+}
+.mika-message--user::before {
+  content: "Kamu";
+  display: block;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: rgba(255, 255, 255, 0.78);
+  margin-bottom: 3px;
+  text-align: right;
+}
+.mika-message--assistant::before {
+  content: "Mika";
+  display: block;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  color: #5E4DB2;
+  margin-bottom: 3px;
+}
+.mika-message--typing {
+  padding: 10px 16px;
+}
+.mika-message--typing::before {
+  content: "Mika sedang mengetik...";
+  margin-bottom: 0;
+  color: #8f8ba8;
+  font-weight: 600;
+}
+
+/* ── Expressions Row ────────────────────────────────────────────────── */
+.mika-chat-expression-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: #fff5f8;
+  border-top: 1px solid #fce7f3;
+  overflow-x: auto;
+}
+.mika-chat-expression-row__label {
+  font-size: 10px;
+  font-weight: 800;
+  color: #db2777;
+  text-transform: uppercase;
+  margin-right: 2px;
+}
+.mika-chat-expression-row button {
+  width: 29px;
+  height: 29px;
+  flex: 0 0 29px;
+  border: 1px solid #fbcfe8;
+  border-radius: 8px;
+  background: #ffffff;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.mika-chat-expression-row button:hover,
+.mika-chat-expression-row button[aria-pressed="true"] {
+  background: #fce7f3;
+  border-color: #ec4899;
+  transform: translateY(-2px);
+}
+
+/* ── Quick Question Chips ───────────────────────────────────────────── */
+.mika-chat-quick {
+  display: flex;
+  gap: 6px;
+  padding: 8px 12px;
+  background: #ffffff;
+  overflow-x: auto;
+  border-top: 1px solid #f5f3ff;
+  scrollbar-width: none;
+}
+.mika-chat-quick::-webkit-scrollbar { display: none; }
+.mika-chat-quick button {
+  flex: 0 0 auto;
+  padding: 5px 11px;
+  border: 1px solid #fbcfe8;
+  border-radius: 999px;
+  background: #fff1f2;
+  color: #be185d;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+.mika-chat-quick button:hover {
+  background: #f472b6;
+  color: #ffffff;
+  border-color: #f472b6;
+  transform: translateY(-1px);
+}
+
+/* ── Bottom Action Pill Bar (Single-press Hands-Free) ────────────────── */
+.mika-bottom-bar-wrapper {
+  background: #ffffff;
+  padding: 8px 12px 10px;
+  border-top: 1px solid #f3e8ff;
+}
+.mika-chat-composer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #faf5ff;
+  border: 1.5px solid #e9d5ff;
+  border-radius: 999px;
+  padding: 4px 6px;
+  box-shadow: 0 4px 14px rgba(109, 40, 217, 0.08);
+}
+.mika-chat-composer:focus-within {
+  border-color: #8b5cf6;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
+}
+
+/* Push-to-talk voice button */
+.mika-chat-voice {
+  position: relative;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  border: none;
+  border-radius: 50%;
+  color: #ffffff;
+  background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+  font-size: 17px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: all 0.22s ease;
+}
+.mika-chat-voice:hover {
+  transform: scale(1.08);
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+}
+
+/* Active push-to-talk recording animation */
+.mika-chat-voice.is-recording {
+  background: linear-gradient(135deg, #f43f5e, #e11d48) !important;
+  box-shadow: 0 0 0 4px rgba(244, 63, 94, 0.25) !important;
+  animation: mic-pulse 1.2s infinite ease-in-out;
+}
+@keyframes mic-pulse {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.5); }
+  70% { transform: scale(1.08); box-shadow: 0 0 0 10px rgba(244, 63, 94, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(244, 63, 94, 0); }
+}
+
+.mika-chat-composer input {
+  min-width: 0;
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 8px 6px;
+  font-size: 13px;
+  color: #1e1b4b;
+  outline: none;
+}
+.mika-chat-composer input::placeholder {
+  color: #a78bfa;
+}
+
+.mika-btn-send {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  border: none;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f472b6, #ec4899);
+  color: #ffffff;
+  font-size: 14px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: all 0.2s ease;
+}
+.mika-btn-send:hover {
+  transform: scale(1.08);
+  box-shadow: 0 4px 12px rgba(236, 72, 153, 0.35);
+}
+
+.mika-btn-stop {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  border: 1px solid #e2e8f0;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #64748b;
+  font-size: 12px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: all 0.2s ease;
+}
+.mika-btn-stop:hover {
+  background: #fee2e2;
+  color: #dc2626;
+  border-color: #fca5a5;
+}
+
+/* Voice Status Bar */
+.mika-voice-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+.mika-live-indicator {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #34d399;
+}
+.mika-chat-voice.is-recording + input ~ .mika-voice-status-bar .mika-live-indicator,
+.mika-chat-voice-status[data-state="recording"] ~ .mika-live-indicator {
+  background: #f43f5e;
+  animation: blink 0.8s infinite alternate;
+}
+@keyframes blink { from { opacity: 0.3; } to { opacity: 1; } }
+
+.mika-chat-voice-status {
+  font-size: 10.5px;
+  color: #7c3aed;
+  font-weight: 600;
+  margin: 0;
+  text-align: center;
+}
+.mika-chat-voice-status[data-state="recording"] { color: #e11d48; font-weight: 700; }
+.mika-chat-voice-status[data-state="error"] { color: #dc2626; }
+
+/* ── Keyframe Animations ────────────────────────────────────────────── */
+@keyframes mika-window-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes mika-message-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes mika-sparkle {
+  0%, 100% { opacity: 0.5; transform: scale(0.9) rotate(-8deg); }
+  50% { opacity: 1; transform: scale(1.15) rotate(8deg); }
+}
+
+@media (max-width: 650px) {
+  .mika-widget { right: 10px; bottom: 10px; }
+  .mika-chat-window {
+    right: 8px;
+    bottom: 8px;
+    width: calc(100vw - 16px);
+    height: min(84dvh, 700px);
+    border-radius: 22px;
+  }
+}

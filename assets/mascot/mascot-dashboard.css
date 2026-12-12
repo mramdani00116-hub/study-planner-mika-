@@ -1,0 +1,403 @@
+/* ==========================================================================
+   MIKA CHAT — DASHBOARD MATCHING THEME
+   Styling only: the Live2D character, model, rig, expressions and motion
+   are intentionally untouched.
+   ========================================================================== */
+
+.mika-widget {
+  --mika-purple: #7656c9;
+  --mika-purple-dark: #6045a8;
+  --mika-purple-deep: #3c2c62;
+  --mika-pink: #a88bdc;
+  --mika-pink-deep: #8b70c5;
+  --mika-pastel-bg: #f7f5fb;
+  --mika-ink: #302747;
+  --mika-muted: #857c98;
+  font-family: "Inter", -apple-system, sans-serif;
+}
+
+/* Launcher */
+.mika-widget .mika-chat-launcher {
+  min-height: 52px;
+  gap: 9px;
+  padding: 5px 16px 5px 6px;
+  border: 1px solid #e7e1f0;
+  border-radius: 15px;
+  color: #51416f;
+  background: rgba(255,255,255,.96);
+  box-shadow: 0 8px 28px rgba(45, 33, 71, .13);
+}
+
+.mika-widget .mika-chat-launcher:hover {
+  transform: translateY(-2px);
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(45, 33, 71, .17);
+}
+
+.mika-widget .mika-chat-launcher__icon {
+  width: 39px;
+  height: 39px;
+  color: #fff;
+  background: linear-gradient(145deg, #8b73d0, #6d50b7);
+  border-radius: 12px;
+  box-shadow: none;
+  font-size: 17px;
+}
+
+.mika-widget .mika-chat-launcher__label {
+  color: #51416f;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0;
+}
+
+.mika-widget .mika-chat-launcher__dot {
+  top: 7px;
+  right: 8px;
+  width: 8px;
+  height: 8px;
+  border: 2px solid #fff;
+  background: #65b98a;
+}
+
+.mika-widget .mika-chat-launcher__spark {
+  top: -7px;
+  left: 25px;
+  color: #b29ce5;
+  font-size: 14px;
+}
+
+/* Chat surface */
+.mika-widget .mika-chat-window {
+  width: min(420px, calc(100vw - 28px));
+  height: min(700px, calc(100dvh - 36px));
+  min-height: 460px;
+  border: 1px solid #e8e3f0;
+  border-radius: 23px;
+  background: #fff;
+  box-shadow: 0 22px 65px rgba(39, 29, 61, .2), 0 3px 12px rgba(39, 29, 61, .05);
+}
+
+/* Header */
+.mika-widget .mika-scallop-topbar {
+  min-height: 52px;
+  padding: 10px 14px;
+  background: #fff;
+  border-bottom: 1px solid #eeeaf4;
+}
+
+.mika-widget .mika-top-btn {
+  width: 30px;
+  height: 30px;
+  border: 1px solid #eee9f4;
+  border-radius: 9px;
+  background: #f8f6fb;
+  color: #6f5b9c;
+  font-size: 13px;
+}
+
+.mika-widget .mika-top-btn:hover {
+  background: #f0ebf8;
+  transform: none;
+}
+
+.mika-widget .mika-badge-pink {
+  padding: 5px 12px;
+  border: 1px solid #e9e2f4;
+  border-radius: 8px;
+  background: #f4f0fa;
+  color: #7057b1;
+  box-shadow: none;
+  font-size: 10px;
+  letter-spacing: .45px;
+}
+
+.mika-widget .mika-chat-close {
+  width: 30px;
+  height: 30px;
+  border: 1px solid #eee9f4;
+  border-radius: 9px;
+  background: #f8f6fb;
+  color: #746987;
+  font-size: 17px;
+}
+
+.mika-widget .mika-chat-close:hover {
+  border-color: #e7dce9;
+  background: #f5edf3;
+  color: #9b5d7d;
+}
+
+/* Preserve the exact Live2D stage geometry and canvas sizing.
+   Only the background and surrounding UI are restyled. */
+.mika-widget .mika-chat-hero {
+  background:
+    radial-gradient(circle at 50% 24%, rgba(255,255,255,.95) 0%, rgba(246,242,252,.84) 46%, transparent 76%),
+    linear-gradient(145deg, #f0ebf9 0%, #f8f6fb 54%, #f2eef8 100%);
+}
+
+.mika-widget .mika-hero-pattern span {
+  color: rgba(118, 86, 201, .2);
+}
+
+.mika-widget .p1,
+.mika-widget .p2,
+.mika-widget .p3,
+.mika-widget .p4,
+.mika-widget .p5,
+.mika-widget .p6 {
+  color: rgba(118, 86, 201, .2);
+}
+
+.mika-widget .mika-chat-hero__wash {
+  background: linear-gradient(180deg, transparent 62%, rgba(248,246,251,.88) 100%);
+}
+
+.mika-widget .mika-chat-hero__hello {
+  color: #403454;
+  text-shadow: 0 1px 3px rgba(255,255,255,.95);
+}
+
+.mika-widget .mika-chat-hero__status {
+  color: #7f7690;
+}
+
+.mika-widget .mika-chat-hero__fallback {
+  color: #7865a6;
+}
+
+.mika-widget .mika-chat-hero__fallback-mark {
+  border-radius: 14px;
+  background: linear-gradient(135deg, #8b73d0, #6d50b7);
+  box-shadow: 0 7px 18px rgba(109, 80, 183, .2);
+}
+
+/* Conversation */
+.mika-widget .mika-chat-messages {
+  background: #faf9fc;
+  scrollbar-color: #d9d0e9 transparent;
+}
+
+.mika-widget .mika-speech-card {
+  border: 1px solid #ece7f3;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(45, 33, 71, .035);
+}
+
+.mika-widget .mika-speech-badge {
+  border-radius: 6px;
+  background: #f0ebf8;
+  color: #7057b1;
+  box-shadow: none;
+}
+
+.mika-widget .mika-speech-text {
+  color: #514860;
+  line-height: 1.65;
+}
+
+.mika-widget .mika-message {
+  border-radius: 14px;
+  font-size: 12px;
+}
+
+.mika-widget .mika-message.user {
+  border-bottom-right-radius: 5px;
+  background: #7656c9;
+  box-shadow: 0 3px 10px rgba(118, 86, 201, .16);
+}
+
+.mika-widget .mika-message.assistant {
+  border: 1px solid #ece7f3;
+  border-bottom-left-radius: 5px;
+  background: #fff;
+  color: #4a4058;
+  box-shadow: 0 3px 10px rgba(45, 33, 71, .035);
+}
+
+/* Expression and prompt controls */
+.mika-widget .mika-chat-expression-row {
+  gap: 7px;
+  padding: 7px 12px;
+  border-top: 1px solid #eeeaf4;
+  background: #fff;
+}
+
+.mika-widget .mika-chat-expression-row__label {
+  color: #8a7aa9;
+  font-size: 9px;
+  letter-spacing: .5px;
+}
+
+.mika-widget .mika-chat-expression-row button {
+  border: 1px solid #eee9f4;
+  border-radius: 8px;
+  background: #faf9fc;
+}
+
+.mika-widget .mika-chat-expression-row button:hover,
+.mika-widget .mika-chat-expression-row button[aria-pressed="true"] {
+  transform: none;
+  border-color: #cfc1e8;
+  background: #f1edf8;
+}
+
+.mika-widget .mika-chat-quick {
+  gap: 7px;
+  padding: 8px 12px;
+  border-top: 1px solid #f0edf5;
+  background: #fff;
+}
+
+.mika-widget .mika-chat-quick button {
+  padding: 6px 10px;
+  border: 1px solid #e9e3f1;
+  border-radius: 8px;
+  background: #faf9fc;
+  color: #6e5b91;
+  font-size: 10px;
+}
+
+.mika-widget .mika-chat-quick button:hover {
+  transform: none;
+  border-color: #d5c9e9;
+  background: #f2eef9;
+  color: #5d4694;
+}
+
+/* Composer */
+.mika-widget .mika-bottom-bar-wrapper {
+  padding: 10px 12px 11px;
+  border-top: 1px solid #eeeaf4;
+  background: #fff;
+}
+
+.mika-widget .mika-chat-composer {
+  gap: 8px;
+  padding: 5px 6px;
+  border: 1px solid #e9e4f0;
+  border-radius: 13px;
+  background: #f9f8fb;
+  box-shadow: none;
+}
+
+.mika-widget .mika-chat-composer:focus-within {
+  border-color: #b6a5dc;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(118, 86, 201, .09);
+}
+
+.mika-widget .mika-chat-voice {
+  width: 36px;
+  height: 36px;
+  flex-basis: 36px;
+  border-radius: 10px;
+  background: #7656c9;
+  box-shadow: none;
+}
+
+.mika-widget .mika-chat-voice:hover {
+  transform: translateY(-1px);
+  background: #6748b6;
+  box-shadow: none;
+}
+
+.mika-widget .mika-chat-voice.is-recording {
+  background: #7656c9 !important;
+  box-shadow: 0 0 0 3px rgba(118, 86, 201, .16) !important;
+  animation: mika-dashboard-mic-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes mika-dashboard-mic-pulse {
+  0%, 100% { box-shadow: 0 0 0 2px rgba(118, 86, 201, .12) !important; }
+  50% { box-shadow: 0 0 0 7px rgba(118, 86, 201, 0) !important; }
+}
+
+.mika-widget .mika-chat-composer input {
+  padding: 9px 7px;
+  color: #40364f;
+  font-size: 12px;
+}
+
+.mika-widget .mika-chat-composer input::placeholder {
+  color: #a39aac;
+}
+
+.mika-widget .mika-btn-send {
+  width: 35px;
+  height: 35px;
+  flex-basis: 35px;
+  border-radius: 10px;
+  background: #7656c9;
+  font-size: 13px;
+}
+
+.mika-widget .mika-btn-send:hover {
+  transform: translateY(-1px);
+  background: #6748b6;
+  box-shadow: none;
+}
+
+.mika-widget .mika-btn-stop {
+  width: 32px;
+  height: 32px;
+  flex-basis: 32px;
+  border: 1px solid #eee9f4;
+  border-radius: 9px;
+  background: #fff;
+  color: #81768e;
+}
+
+.mika-widget .mika-btn-stop:hover {
+  border-color: #eed5dc;
+  background: #fbf0f2;
+  color: #a45b6e;
+}
+
+.mika-widget .mika-voice-status-bar {
+  justify-content: flex-start;
+  gap: 7px;
+  margin-top: 7px;
+  padding-left: 4px;
+}
+
+.mika-widget .mika-live-indicator {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  background: #8e82a6;
+}
+
+.mika-widget .mika-chat-voice-status {
+  color: #8b8498;
+  font-size: 9.5px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.mika-widget .mika-chat-voice-status[data-state="recording"] {
+  color: #7656c9;
+  font-weight: 750;
+}
+
+.mika-widget .mika-chat-voice-status[data-state="error"] {
+  color: #b45d6d;
+}
+
+.mika-widget .mika-chat-voice-status[data-state="recording"] ~ .mika-live-indicator,
+.mika-widget .mika-chat-voice.is-recording ~ .mika-live-indicator {
+  background: #7656c9;
+}
+
+/* Smaller screens */
+@media (max-width: 650px) {
+  .mika-widget .mika-chat-window {
+    right: 8px;
+    bottom: 8px;
+    width: calc(100vw - 16px);
+    height: min(88dvh, 700px);
+    min-height: 0;
+    border-radius: 19px;
+  }
+}

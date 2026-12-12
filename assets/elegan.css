@@ -1,0 +1,52 @@
+/* Study Planner Mika: tema "Tinta & Lavender". Dimuat paling akhir. */
+html body{--bg:#f4f3f8;--card:#fff;--ink:#1d1638;--mut:#665f80;--line:#e6e3ef;--acc:#5b46a8;--soft:#eeeafa;--side:#1d1638;--gold:#d9b872;
+  --serif:"Manrope",sans-serif;--sans:"Inter",sans-serif}
+html[data-theme="dark"] body[data-page],html body[data-page][data-theme="dark"]{--bg:#100c20;--card:#1a1531;--ink:#ece9f7;--mut:#a9a2c4;--line:#2d2649;--acc:#a996ee;--soft:#28204a;--side:#161029}
+html body[data-page]{background:var(--bg)!important;color:var(--ink)!important;font-family:var(--sans)!important;
+  --sa-ink:var(--ink);--sa-muted:var(--mut);--sa-surface:var(--card);--sa-surface-2:var(--soft);--sa-border:var(--line);--sa-primary:var(--acc);
+  --cb-text:var(--ink);--cb-muted:var(--mut);--cb-faint:var(--mut);--cb-glass:var(--card);--cb-surface:var(--card);--cb-well:var(--soft);--cb-line:var(--line);--cb-primary:var(--acc);--primary:var(--acc)}
+html body[data-page] .cb-mesh,html body[data-page] .dashboard-eyebrow{display:none!important}
+html body[data-page] :is(p,a,button,input,select,textarea,label){font-family:var(--sans)!important}
+html body[data-page] :is(h1,h2,h3,h4,.logo-text){font-family:var(--serif)!important;font-weight:600!important;letter-spacing:-.01em!important}
+
+/* sidebar tinta: satu-satunya bidang gelap */
+html body[data-page] .sidebar{background:var(--side)!important;border:0!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important}
+html body[data-page] .sidebar .logo-text{color:#fff!important;font-size:1.3rem!important}
+html body[data-page] .sidebar .logo-badge{display:none!important}
+html body[data-page] .sidebar .menu-item{background:transparent!important;color:#bdb6d8!important;border:0!important;border-radius:10px!important;box-shadow:none!important;font-weight:500!important}
+html body[data-page] .sidebar .menu-item::before{display:none!important}
+html body[data-page] .sidebar .menu-item .menu-icon{background:transparent!important;color:inherit!important}
+html body[data-page] .sidebar .menu-item:hover{background:rgb(255 255 255/.06)!important;color:#fff!important}
+html body[data-page] .sidebar .menu-item.active{background:rgb(255 255 255/.1)!important;color:#fff!important}
+html body[data-page] .sidebar .menu-item.active .menu-icon{color:var(--gold)!important}
+
+/* kepala halaman tanpa kotak */
+html body[data-page] .topbar{background:transparent!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;padding:8px 0 20px!important}
+html body[data-page] .topbar h1{color:var(--ink)!important;font-size:clamp(1.8rem,3.5vw,2.5rem)!important;line-height:1.15!important}
+html body[data-page] .topbar p{color:var(--mut)!important}
+
+html body[data-page] :is(.content-card,.stat-card,.goal-card,.modal-box){background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:14px!important;box-shadow:none!important;backdrop-filter:none!important;transform:none!important}
+html body[data-page] .content-card{padding:26px!important}
+html body[data-page] .content-card :is(h2,h3,h4){color:var(--ink)!important}
+html body[data-page] .stats .stat-card :is(h2,h3,p,span){color:var(--ink)!important}
+html body[data-page] .stats .stat-card p{color:var(--mut)!important}
+html body[data-page] .stats .stat-card h3{font-size:2.4rem!important;line-height:1.1!important}
+html body[data-page] .stats .stat-card .stat-icon{background:var(--soft)!important;color:var(--acc)!important;border-radius:10px!important}
+html body[data-page="dashboard"] .content-card[style*="linear-gradient"]{background:var(--side)!important}
+html body[data-page="dashboard"] .content-card[style*="linear-gradient"] :is(h2,h3,p,span){color:#fff!important}
+
+html body[data-page] :is(.primary-button,.primary-btn,.btn-primary,.btn-mika-quick,.pomodoro-tab-btn.active){background:var(--acc)!important;color:#fff!important;border:1px solid var(--acc)!important;border-radius:10px!important;box-shadow:none!important}
+html[data-theme="dark"] body[data-page] :is(.primary-button,.primary-btn,.btn-primary,.btn-mika-quick,.pomodoro-tab-btn.active){color:#161029!important}
+html body[data-page] :is(.btn-secondary,.pomodoro-tab-btn:not(.active),.badge-streak){background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:10px!important}
+html body[data-page] :is(.form-input,select,textarea){background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:10px!important}
+html body :is(a,button,input,select,textarea):focus-visible{outline:2px solid var(--acc,#5b46a8)!important;outline-offset:2px}
+html body[data-page] .timer-progress-ring{stroke:var(--acc)!important}
+html body[data-page] .timer-bg-ring{stroke:var(--line)!important}
+html body[data-page] .timer-digits{font-family:var(--serif)!important;font-variant-numeric:tabular-nums}
+
+/* halaman masuk & daftar */
+html body:not([data-page]){background:#f4f3f8!important;font-family:var(--sans)!important}
+html body:not([data-page]) .container{border-radius:18px!important;border:1px solid var(--line)!important;box-shadow:0 30px 70px -40px rgb(29 22 56/.45)!important}
+html body:not([data-page]) .form-box h1{font-family:var(--serif)!important;font-weight:600!important;color:var(--ink)!important}
+html body:not([data-page]) .input-box input{border-radius:10px!important;border:1px solid var(--line)!important;background:#fff!important;color:var(--ink)!important}
+html body:not([data-page]) .btn-primary{background:var(--acc)!important;color:#fff!important;border-radius:10px!important;box-shadow:none!important}

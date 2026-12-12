@@ -1,0 +1,244 @@
+/* Study Planner typography system: Manrope headings + Inter interface/body.
+   This file intentionally changes font families only. */
+html body,
+html body * {
+  font-family: "Inter", sans-serif !important;
+}
+
+html body :is(h1, h2, h3, h4, h5, h6, .logo-text, .topbar-title, .page-title, .hero-title, .features-head h2, .card h3, .closing h2, .timer-digits, .stat-value, .section-title, .section-heading) {
+  font-family: "Manrope", sans-serif !important;
+}
+
+/* Preserve icon-font glyphs; these are symbols, not UI typography. */
+html body :is(.bx, i.bx) {
+  font-family: "boxicons" !important;
+}
+
+html body .material-symbols-outlined {
+  font-family: "Material Symbols Outlined" !important;
+}
+
+html body :is(.fa, .fas, .far, .fab, [class^="fa-"], [class*=" fa-"]) {
+  font-family: "Font Awesome 6 Free" !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   Compact, consistent page headers
+   -------------------------------------------------------------------------- */
+html body[data-page] header.topbar,
+html body[data-page] header.topbar > div:first-of-type,
+html body[data-page] header.topbar > .topbar-title,
+html body[data-page] header.topbar > .dashboard-topbar-copy {
+  text-align: left !important;
+}
+
+html body[data-page] header.topbar > div:first-of-type :is(h1, p, span),
+html body[data-page] header.topbar > .topbar-title :is(h1, p, span),
+html body[data-page] header.topbar > .dashboard-topbar-copy :is(h1, p, span) {
+  text-align: left !important;
+}
+
+html body[data-page] header.topbar h1,
+html body[data-page] header.topbar-title h1,
+html body[data-page] .dashboard-topbar-copy h1 {
+  font-size: clamp(1.5rem, 2vw, 2rem) !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.03em !important;
+  font-weight: 700 !important;
+}
+
+html body[data-page] header.topbar p,
+html body[data-page] header.topbar-title p,
+html body[data-page] .dashboard-topbar-copy p,
+html body[data-page] #topbar-date {
+  font-size: clamp(0.8125rem, 0.9vw, 0.875rem) !important;
+  line-height: 1.55 !important;
+  text-align: left !important;
+  margin-left: 0 !important;
+  margin-right: auto !important;
+}
+
+html body[data-page] .page-meta-badge {
+  margin-left: 0 !important;
+  margin-right: auto !important;
+  justify-content: flex-start !important;
+  text-align: left !important;
+}
+
+/* Keep large summary figures readable and balanced with the new heading scale. */
+html body[data-page] .stats .stat-card h3,
+html body[data-page] .stat-card h3 {
+  font-size: clamp(1.25rem, 1.7vw, 1.65rem) !important;
+  line-height: 1.25 !important;
+}
+
+/* White tile behind the Study Planner logo; all other brand styling stays intact. */
+html body[data-page] .sidebar .site-logo {
+  background: #ffffff !important;
+  padding: 4px !important;
+  object-fit: contain !important;
+}
+
+/* Show the new small brand line consistently on every app page. */
+html body[data-page] .sidebar .logo-badge,
+html body[data-page] .sidebar .logo-sub {
+  display: inline-block !important;
+  text-transform: none !important;
+  letter-spacing: 0.2px !important;
+  font-size: 10px !important;
+  line-height: 1.35 !important;
+}
+
+/* Settings page: consistent left-aligned typography and readable control labels.
+   Scoped to Pengaturan so other pages retain their existing alignment. */
+html body[data-page="pengaturan"],
+html body[data-page="pengaturan"] .main-content,
+html body[data-page="pengaturan"] header.topbar,
+html body[data-page="pengaturan"] header.topbar > div:first-of-type,
+html body[data-page="pengaturan"] header.topbar :is(h1, p),
+html body[data-page="pengaturan"] .settings-layout,
+html body[data-page="pengaturan"] .settings-nav,
+html body[data-page="pengaturan"] .settings-nav-item,
+html body[data-page="pengaturan"] .settings-section,
+html body[data-page="pengaturan"] .settings-section :is(h3, p, label, .form-row, .toggle-meta, .toggle-meta h4, .toggle-meta p) {
+  text-align: left !important;
+}
+
+html body[data-page="pengaturan"] .settings-section h3 {
+  justify-content: flex-start !important;
+  line-height: 1.35 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+html body[data-page="pengaturan"] .settings-section p.sec-desc {
+  display: block !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  line-height: 1.55 !important;
+  text-wrap: pretty;
+}
+
+html body[data-page="pengaturan"] .form-row,
+html body[data-page="pengaturan"] .form-row label,
+html body[data-page="pengaturan"] .toggle-meta,
+html body[data-page="pengaturan"] .toggle-meta h4,
+html body[data-page="pengaturan"] .toggle-meta p {
+  text-align: left !important;
+}
+
+html body[data-page="pengaturan"] .form-row label {
+  display: block !important;
+  width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  line-height: 1.45 !important;
+}
+
+html body[data-page="pengaturan"] .form-row :is(input, select, textarea) {
+  text-align: left !important;
+}
+
+html body[data-page="pengaturan"] .toggle-row {
+  align-items: center !important;
+}
+
+html body[data-page="pengaturan"] .toggle-meta {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+
+html body[data-page="pengaturan"] .toggle-meta h4 {
+  line-height: 1.4 !important;
+  margin: 0 !important;
+}
+
+html body[data-page="pengaturan"] .toggle-meta p {
+  line-height: 1.5 !important;
+  margin: 3px 0 0 !important;
+  text-wrap: pretty;
+}
+
+/* Keep action controls visually balanced while their surrounding copy is left-aligned. */
+html body[data-page="pengaturan"] .settings-section button {
+  text-align: center !important;
+}
+
+
+/* Brand alignment and narrow-screen typography; retain the existing palette. */
+html body[data-page] .sidebar .logo {
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 10px !important;
+  margin-bottom: 24px !important;
+}
+html body[data-page] .sidebar .site-logo {
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  flex: 0 0 40px !important;
+}
+html body[data-page] .sidebar .logo-text-group {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  min-width: 0 !important;
+  gap: 3px !important;
+  text-align: left !important;
+}
+html body[data-page] .sidebar .logo-text {
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  white-space: normal !important;
+  text-align: left !important;
+}
+html body[data-page] .sidebar :is(.logo-badge, .logo-sub) {
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  line-height: 1.35 !important;
+  letter-spacing: 0 !important;
+  text-align: left !important;
+}
+html body[data-page] .sidebar :is(.menu, .menu-item, .menu-label, .sidebar-heading, .sidebar-user-meta) {
+  text-align: left !important;
+}
+@media (max-width: 768px) {
+  html body[data-page] header.topbar h1,
+  html body[data-page] .dashboard-topbar-copy h1 {
+    font-size: clamp(19px, 5.2vw, 24px) !important;
+    overflow-wrap: anywhere;
+  }
+  html body[data-page] header.topbar :is(.topbar-title, .dashboard-topbar-copy) {
+    min-width: 0 !important;
+  }
+  html body[data-page] .stats .stat-card h3 {
+    font-size: clamp(18px, 5.2vw, 23px) !important;
+    overflow-wrap: anywhere;
+  }
+  html body[data-page] .sidebar .logo-text { font-size: 18px !important; }
+}
+
+@media (max-width: 768px) {
+  html body[data-page] .sidebar .menu-item {
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+  }
+  html body[data-page="pengaturan"] .settings-nav {
+    flex-wrap: wrap !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow-x: visible !important;
+  }
+  html body[data-page="pengaturan"] .settings-nav-item {
+    flex: 0 1 auto !important;
+    max-width: 100% !important;
+    white-space: normal !important;
+  }
+}

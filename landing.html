@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Study Planner with Mika – Belajar lebih tenang, rencana lebih jelas</title>
+  <meta name="description" content="Atur tugas, jadwal, dan target belajarmu di satu tempat, ditemani Mika, teman belajar AI.">
+  <meta name="theme-color" content="#140a30">
+  <link rel="icon" href="assets/study-planner-logo.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="assets/landing/landing.css?v=1.0.0">
+    <link rel="stylesheet" href="assets/font-system.css?v=1.0.0">
+</head>
+<body>
+
+  <!-- ============ HERO ============ -->
+  <header class="hero" id="hero">
+    <!-- Vanta NET background -->
+    <div class="hero-fx" id="hero-fx" aria-hidden="true"></div>
+    <div class="hero-shade" aria-hidden="true"></div>
+
+    <nav class="nav" aria-label="Navigasi utama">
+      <a class="brand" href="landing.html" aria-label="Study Planner with Mika">
+        <img src="assets/study-planner-logo.png" width="34" height="34" alt="">
+        <span>Study Planner</span>
+      </a>
+      <div class="nav-actions">
+        <a class="nav-link" href="#fitur">Fitur</a>
+        <a class="btn btn-ghost btn-sm" href="login.html">Masuk</a>
+      </div>
+    </nav>
+
+    <div class="hero-inner">
+      <h1 class="hero-title" id="hero-title" data-enter style="--d:0ms">
+        Belajar jadi lebih <span class="mark" id="mark-tenang">tenang</span>, dengan
+        <span class="mark-u" id="mark-jelas">rencana yang jelas</span>.
+      </h1>
+      <p class="hero-sub" data-enter style="--d:140ms">
+        Atur tugas, jadwal, dan target belajarmu di satu tempat. Mika, teman belajar AI-mu, ikut mengingatkan saat kamu butuh.
+      </p>
+      <div class="hero-cta" data-enter style="--d:260ms">
+        <a class="btn btn-solid" href="login.html">Mulai belajar</a>
+        <a class="btn btn-ghost" href="#fitur">Lihat fitur</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ FITUR ============ -->
+    <section class="features" id="fitur" aria-labelledby="fitur-title">
+      <div class="wrap">
+        <div class="features-head">
+          <h2 id="fitur-title">Semua yang kamu perlukan agar belajar tertata</h2>
+          <p>Enam alat yang saling terhubung, dibuat untuk ritme pelajar sehari-hari.</p>
+        </div>
+
+        <ul class="feature-grid">
+          <li class="card">
+            <div class="lottie" data-lottie="tugas" aria-hidden="true"></div>
+            <h3>Tugas</h3>
+            <p>Catat tugas beserta tenggatnya, lalu centang saat selesai.</p>
+          </li>
+          <li class="card">
+            <div class="lottie" data-lottie="jadwal" aria-hidden="true"></div>
+            <h3>Jadwal</h3>
+            <p>Lihat kelas dan sesi belajar minggu ini dalam satu kalender.</p>
+          </li>
+          <li class="card">
+            <div class="lottie" data-lottie="pomodoro" aria-hidden="true"></div>
+            <h3>Focus Pomodoro</h3>
+            <p>Belajar dalam sesi fokus pendek dengan jeda yang teratur.</p>
+          </li>
+          <li class="card">
+            <div class="lottie" data-lottie="catatan" aria-hidden="true"></div>
+            <h3>Catatan &amp; Refleksi</h3>
+            <p>Tulis ringkasan materi dan evaluasi belajarmu hari itu.</p>
+          </li>
+          <li class="card">
+            <div class="lottie" data-lottie="mika" aria-hidden="true"></div>
+            <h3>Mika, teman belajar AI</h3>
+            <p>Ajak bicara kapan saja, dari bertanya sampai minta semangat.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ PENUTUP ============ -->
+    <section class="closing" aria-labelledby="closing-title">
+      <div class="wrap closing-inner">
+        <h2 id="closing-title">Mulai dari satu tugas hari ini.</h2>
+        <a class="btn btn-solid" href="login.html">Masuk atau daftar</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span>Study Planner with Mika</span>
+    </div>
+  </footer>
+
+  <!-- Pustaka (versi dipin). Urutan penting: three → vanta → rough-notation → lottie → landing.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.net.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/rough-notation@0.5.1/lib/rough-notation.iife.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+  <script src="assets/landing/lottie-data.js?v=1.0.0"></script>
+  <script src="assets/landing/landing.js?v=1.0.0"></script>
+</body>
+</html>

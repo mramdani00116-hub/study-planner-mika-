@@ -1,0 +1,399 @@
+{
+	"Version": 3,
+	"Parameters": [
+		{
+			"Id": "ParamBrowLY",
+			"GroupId": "ParamGroup",
+			"Name": "左眉　上下"
+		},
+		{
+			"Id": "ParamBrowRY",
+			"GroupId": "ParamGroup",
+			"Name": "右眉　上下"
+		},
+		{
+			"Id": "ParamBrowLX",
+			"GroupId": "ParamGroup",
+			"Name": "左眉　左右"
+		},
+		{
+			"Id": "ParamBrowRX",
+			"GroupId": "ParamGroup",
+			"Name": "右眉　左右"
+		},
+		{
+			"Id": "ParamBrowLAngle",
+			"GroupId": "ParamGroup",
+			"Name": "左眉　角度"
+		},
+		{
+			"Id": "ParamBrowRAngle",
+			"GroupId": "ParamGroup",
+			"Name": "右眉　角度"
+		},
+		{
+			"Id": "ParamBrowLForm",
+			"GroupId": "ParamGroup",
+			"Name": "左眉　変形"
+		},
+		{
+			"Id": "ParamBrowRForm",
+			"GroupId": "ParamGroup",
+			"Name": "右眉　変形"
+		},
+		{
+			"Id": "ParamEyeLOpen",
+			"GroupId": "ParamGroup",
+			"Name": "左目　開閉"
+		},
+		{
+			"Id": "ParamEyeLSmile",
+			"GroupId": "ParamGroup",
+			"Name": "左目　笑顔"
+		},
+		{
+			"Id": "ParamEyeROpen",
+			"GroupId": "ParamGroup",
+			"Name": "右目　開閉"
+		},
+		{
+			"Id": "ParamEyeRSmile",
+			"GroupId": "ParamGroup",
+			"Name": "右目　笑顔"
+		},
+		{
+			"Id": "ParamEyeBallHi",
+			"GroupId": "ParamGroup",
+			"Name": "ハイライト揺れ"
+		},
+		{
+			"Id": "ParamEyeBallEffect",
+			"GroupId": "ParamGroup",
+			"Name": "瞳エフェクト"
+		},
+		{
+			"Id": "ParamEyeEffect",
+			"GroupId": "ParamGroup",
+			"Name": "目エフェクト"
+		},
+		{
+			"Id": "ParamEyeBallX",
+			"GroupId": "ParamGroup",
+			"Name": "目玉 X"
+		},
+		{
+			"Id": "ParamEyeBallY",
+			"GroupId": "ParamGroup",
+			"Name": "目玉 Y"
+		},
+		{
+			"Id": "ParamMouthForm",
+			"GroupId": "ParamGroup",
+			"Name": "口　変形"
+		},
+		{
+			"Id": "ParamMouthOpenY",
+			"GroupId": "ParamGroup",
+			"Name": "口　開閉"
+		},
+		{
+			"Id": "ParamCheek",
+			"GroupId": "ParamGroup",
+			"Name": "照れ"
+		},
+		{
+			"Id": "ParamPale",
+			"GroupId": "ParamGroup",
+			"Name": "青ざめ"
+		},
+		{
+			"Id": "ParamSweat",
+			"GroupId": "ParamGroup",
+			"Name": "汗"
+		},
+		{
+			"Id": "ParamArmR01",
+			"GroupId": "ParamGroup3",
+			"Name": "←上腕"
+		},
+		{
+			"Id": "ParamArmL01",
+			"GroupId": "ParamGroup3",
+			"Name": "→上腕"
+		},
+		{
+			"Id": "ParamArmR02",
+			"GroupId": "ParamGroup3",
+			"Name": "←前腕"
+		},
+		{
+			"Id": "ParamArmL02",
+			"GroupId": "ParamGroup3",
+			"Name": "→前腕"
+		},
+		{
+			"Id": "ParamHandR",
+			"GroupId": "ParamGroup3",
+			"Name": "←手首"
+		},
+		{
+			"Id": "ParamHandL",
+			"GroupId": "ParamGroup3",
+			"Name": "→手首"
+		},
+		{
+			"Id": "ParamFingerR",
+			"GroupId": "ParamGroup3",
+			"Name": "←指"
+		},
+		{
+			"Id": "ParamFingerL",
+			"GroupId": "ParamGroup3",
+			"Name": "→指"
+		},
+		{
+			"Id": "ParamLegR",
+			"GroupId": "ParamGroup4",
+			"Name": "←足"
+		},
+		{
+			"Id": "ParamLegL",
+			"GroupId": "ParamGroup4",
+			"Name": "→足"
+		},
+		{
+			"Id": "ParamHairFront",
+			"GroupId": "ParamGroup2",
+			"Name": "髪揺れ　前"
+		},
+		{
+			"Id": "ParamHairSide",
+			"GroupId": "ParamGroup2",
+			"Name": "髪揺れ　横"
+		},
+		{
+			"Id": "ParamHairBack",
+			"GroupId": "ParamGroup2",
+			"Name": "髪揺れ　後"
+		},
+		{
+			"Id": "ParamScarf",
+			"GroupId": "ParamGroup2",
+			"Name": "スカーフ揺れ"
+		},
+		{
+			"Id": "ParamSkirt",
+			"GroupId": "ParamGroup2",
+			"Name": "スカート揺れ"
+		},
+		{
+			"Id": "ParamAngleX",
+			"GroupId": "",
+			"Name": "角度 X"
+		},
+		{
+			"Id": "ParamAngleY",
+			"GroupId": "",
+			"Name": "角度 Y"
+		},
+		{
+			"Id": "ParamAngleZ",
+			"GroupId": "",
+			"Name": "角度 Z"
+		},
+		{
+			"Id": "ParamBodyAngleX",
+			"GroupId": "",
+			"Name": "体の回転 X"
+		},
+		{
+			"Id": "ParamBodyAngleY",
+			"GroupId": "",
+			"Name": "体の回転 Y"
+		},
+		{
+			"Id": "ParamBodyAngleZ",
+			"GroupId": "",
+			"Name": "体の回転 Z"
+		},
+		{
+			"Id": "ParamBreath",
+			"GroupId": "",
+			"Name": "呼吸"
+		}
+	],
+	"ParameterGroups": [
+		{
+			"Id": "ParamGroup",
+			"GroupId": "",
+			"Name": "顔"
+		},
+		{
+			"Id": "ParamGroup3",
+			"GroupId": "",
+			"Name": "腕"
+		},
+		{
+			"Id": "ParamGroup4",
+			"GroupId": "",
+			"Name": "足"
+		},
+		{
+			"Id": "ParamGroup2",
+			"GroupId": "",
+			"Name": "揺れ"
+		}
+	],
+	"Parts": [
+		{
+			"Id": "Part2",
+			"Name": "ガイド"
+		},
+		{
+			"Id": "Part",
+			"Name": "立ち絵"
+		},
+		{
+			"Id": "Part3",
+			"Name": "口ガイド"
+		},
+		{
+			"Id": "Part4",
+			"Name": "表情差分"
+		},
+		{
+			"Id": "Part5",
+			"Name": "前髪"
+		},
+		{
+			"Id": "Part31",
+			"Name": "もみあげ"
+		},
+		{
+			"Id": "Part29",
+			"Name": "サイド髪"
+		},
+		{
+			"Id": "Part30",
+			"Name": "後ろ髪"
+		},
+		{
+			"Id": "Part8",
+			"Name": "後頭部"
+		},
+		{
+			"Id": "Part6",
+			"Name": "目鼻口"
+		},
+		{
+			"Id": "Part24",
+			"Name": "顔"
+		},
+		{
+			"Id": "Part16",
+			"Name": "制服襟"
+		},
+		{
+			"Id": "Part17",
+			"Name": "スカーフ"
+		},
+		{
+			"Id": "Part18",
+			"Name": "制服胴体"
+		},
+		{
+			"Id": "Part23",
+			"Name": "→腕"
+		},
+		{
+			"Id": "Part9",
+			"Name": "←腕"
+		},
+		{
+			"Id": "Part19",
+			"Name": "制服スカート"
+		},
+		{
+			"Id": "Part38",
+			"Name": "→足"
+		},
+		{
+			"Id": "Part34",
+			"Name": "←足"
+		},
+		{
+			"Id": "Part7",
+			"Name": "まゆげ"
+		},
+		{
+			"Id": "Part15",
+			"Name": "→目"
+		},
+		{
+			"Id": "Part10",
+			"Name": "←目"
+		},
+		{
+			"Id": "Part12",
+			"Name": "鼻"
+		},
+		{
+			"Id": "Part13",
+			"Name": "口"
+		},
+		{
+			"Id": "Part32",
+			"Name": "→手"
+		},
+		{
+			"Id": "Part27",
+			"Name": "←手"
+		},
+		{
+			"Id": "Part20",
+			"Name": "スカートプリーツ"
+		},
+		{
+			"Id": "Part39",
+			"Name": "→足服飾"
+		},
+		{
+			"Id": "Part22",
+			"Name": "←足服飾"
+		},
+		{
+			"Id": "Part21",
+			"Name": "→瞳"
+		},
+		{
+			"Id": "Part11",
+			"Name": "←瞳"
+		},
+		{
+			"Id": "Part14",
+			"Name": "口内"
+		},
+		{
+			"Id": "Part33",
+			"Name": "→指"
+		},
+		{
+			"Id": "Part28",
+			"Name": "←指"
+		}
+	],
+	"CombinedParameters": [
+		[
+			"ParamEyeBallX",
+			"ParamEyeBallY"
+		],
+		[
+			"ParamMouthForm",
+			"ParamMouthOpenY"
+		],
+		[
+			"ParamAngleX",
+			"ParamAngleY"
+		]
+	]
+}

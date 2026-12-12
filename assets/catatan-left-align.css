@@ -1,0 +1,79 @@
+/* Catatan Refleksi: konsisten rata kiri tanpa mengubah palet atau komponen visual lain. */
+html body[data-page="catatan"] .main-content,
+html body[data-page="catatan"] .main-content :is(h1, h2, h3, h4, p, span, strong, em, small, label),
+html body[data-page="catatan"] header.topbar,
+html body[data-page="catatan"] header.topbar > div:first-of-type,
+html body[data-page="catatan"] header.topbar > div:first-of-type :is(h1, p, span),
+html body[data-page="catatan"] .stats,
+html body[data-page="catatan"] .stats .stat-card,
+html body[data-page="catatan"] .stats .stat-card > div,
+html body[data-page="catatan"] .stats .stat-card :is(p, h3),
+html body[data-page="catatan"] .journal-entry-card,
+html body[data-page="catatan"] .journal-entry-card * {
+  text-align: left !important;
+}
+
+/* Keep the journal metadata grouped from the left instead of pushing labels to the right. */
+html body[data-page="catatan"] .journal-meta-row {
+  justify-content: flex-start !important;
+  align-items: flex-start !important;
+  text-align: left !important;
+}
+
+html body[data-page="catatan"] .journal-meta-row > div:first-child {
+  justify-content: flex-start !important;
+  align-items: flex-start !important;
+  flex-wrap: wrap !important;
+}
+
+html body[data-page="catatan"] .journal-meta-row > span:last-child {
+  display: inline-block !important;
+  margin-left: 0 !important;
+  text-align: left !important;
+}
+
+html body[data-page="catatan"] .journal-entry-card h3 {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  line-height: 1.4 !important;
+}
+
+html body[data-page="catatan"] .journal-body-text {
+  width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  line-height: 1.7 !important;
+  text-wrap: pretty;
+}
+
+html body[data-page="catatan"] .journal-takeaway-box {
+  border-left: 3.5px solid var(--cb-primary) !important;
+  border-right: 0 !important;
+  border-radius: 0 12px 12px 0 !important;
+  text-align: left !important;
+}
+
+/* Form copy stays left-aligned; action buttons retain their centered labels. */
+html body[data-page="catatan"] .modal-box,
+html body[data-page="catatan"] .modal-box :is(h2, label, p) {
+  text-align: left !important;
+}
+html body[data-page="catatan"] .modal-box :is(input, select, textarea) {
+  text-align: left !important;
+}
+html body[data-page="catatan"] .modal-footer button {
+  text-align: center !important;
+}
+
+@media (max-width: 768px) {
+  html body[data-page="catatan"] .journal-entry-card {
+    padding: 18px !important;
+  }
+  html body[data-page="catatan"] .journal-meta-row {
+    flex-direction: column !important;
+    gap: 8px !important;
+  }
+  html body[data-page="catatan"] .journal-meta-row > span:last-child {
+    margin-top: 0 !important;
+  }
+}

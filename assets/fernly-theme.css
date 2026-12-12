@@ -1,0 +1,50 @@
+/* Tema Fernly untuk Study Planner Mika. Harus dimuat PALING AKHIR. */
+html body[data-page]{
+  --fy-a:#1d7347;--fy-950:#0d3521;--fy-800:#165736;--fy-600:#3b875e;--fy-400:#7fab8f;
+  --bg:#e9ebe9;--panel:#f5f6f5;--card:#fdfdfc;--ink:#131a15;--mut:#646d67;--line:#e3e7e4;--soft:#e0ede5;--text-a:#165736;
+  --shadow:0 1px 2px rgb(19 26 21/.04),0 8px 24px -12px rgb(19 26 21/.10);
+  /* petakan token tema lama */
+  --cb-bg:var(--bg);--cb-glass:var(--card);--cb-glass-2:var(--card);--cb-glass-3:var(--card);--cb-surface:var(--card);--cb-surface-2:var(--panel);--cb-float:var(--card);--cb-rim:var(--line);
+  --cb-well:var(--panel);--cb-line:var(--line);--cb-line-2:#cfd6d1;--cb-text:var(--ink);--cb-muted:var(--mut);--cb-faint:var(--mut);
+  --cb-primary:var(--fy-a);--cb-primary-ink:var(--text-a);--cb-primary-soft:var(--soft);--cb-pill:var(--fy-950);--cb-on-pill:#f2f8f4;--cb-ocean:var(--fy-950);
+  --sa-bg:var(--bg);--sa-surface:var(--card);--sa-surface-2:var(--panel);--sa-ink:var(--ink);--sa-muted:var(--mut);--sa-border:var(--line);--sa-primary:var(--fy-a);
+  --primary:var(--fy-a);--primary-dark:var(--fy-800);
+  background:var(--bg)!important;color:var(--ink)!important;
+}
+html[data-theme="dark"] body[data-page],html body[data-page][data-theme="dark"]{
+  --bg:#0a0e0b;--panel:#111712;--card:#172019;--ink:#e7eee9;--mut:#9ba69f;--line:#243029;--soft:#1c3827;--text-a:#7fab8f;--cb-line-2:#35443b;
+  --shadow:0 1px 2px rgb(0 0 0/.3),0 14px 30px -16px rgb(0 0 0/.7);
+}
+html body[data-page],html body[data-page] :is(h1,h2,h3,h4,p,a,button,input,select,textarea,label,.logo-text,.timer-digits){
+  font-family:"Inter",ui-sans-serif,system-ui,sans-serif!important;font-variant-numeric:tabular-nums}
+html body[data-page] .cb-mesh{display:none!important}
+
+/* sidebar & topbar */
+html body[data-page] .sidebar{background:var(--panel)!important;border:0!important;border-radius:26px!important;box-shadow:none!important;backdrop-filter:none!important}
+html body[data-page] .sidebar .logo-text{color:var(--ink)!important}
+html body[data-page] .sidebar .menu-item{background:transparent!important;color:var(--mut)!important;border-radius:0 12px 12px 0!important;box-shadow:none!important;position:relative}
+html body[data-page] .sidebar .menu-item:hover{color:var(--ink)!important}
+html body[data-page] .sidebar .menu-item.active{color:var(--ink)!important;font-weight:600!important}
+html body[data-page] .sidebar .menu-item.active::before{content:""!important;display:block!important;position:absolute!important;left:0!important;top:50%!important;width:5px!important;height:32px!important;transform:translateY(-50%)!important;border-radius:0 6px 6px 0!important;background:var(--fy-a)!important}
+html body[data-page] .sidebar .menu-item.active .menu-icon{color:var(--text-a)!important}
+html body[data-page] .topbar{background:var(--panel)!important;border:0!important;border-radius:26px!important;box-shadow:none!important;padding:14px 22px!important}
+html body[data-page] .topbar h1{color:var(--ink)!important;font-weight:600!important;letter-spacing:-.035em!important}
+
+/* kartu */
+html body[data-page] :is(.content-card,.stat-card,.goal-card,.modal-box){background:var(--card)!important;color:var(--ink)!important;border:0!important;border-radius:20px!important;box-shadow:var(--shadow)!important;backdrop-filter:none!important}
+html body[data-page] .stats .stat-card :is(h2,h3,p,span,.stat-value){color:var(--ink)!important}
+html body[data-page] .stats .stat-card h3{font-size:2.5rem!important;font-weight:600!important;letter-spacing:-.04em!important}
+html body[data-page] .stats .stat-card .stat-icon{background:var(--soft)!important;color:var(--text-a)!important;border-radius:50%!important}
+html body[data-page] .stats .stat-card:first-child{background:linear-gradient(135deg,var(--fy-800),var(--fy-950))!important}
+html body[data-page] .stats .stat-card:first-child :is(h2,h3,p,span){color:#f1f8f3!important}
+html body[data-page="dashboard"] .content-card[style*="linear-gradient"]{background:linear-gradient(135deg,var(--fy-800),var(--fy-950))!important;color:#f1f8f3!important}
+html body[data-page="dashboard"] .content-card[style*="linear-gradient"] :is(h2,h3,p,span){color:#f1f8f3!important}
+
+/* tombol & input */
+html body[data-page] :is(.primary-button,.primary-btn,.btn-primary,.pomodoro-tab-btn.active){background:linear-gradient(180deg,var(--fy-a),var(--fy-950))!important;color:#f2f8f4!important;border:0!important;border-radius:999px!important}
+html body[data-page] :is(.btn-secondary,.pomodoro-tab-btn:not(.active)){background:var(--card)!important;color:var(--ink)!important;border:1.5px solid var(--text-a)!important;border-radius:999px!important}
+html body[data-page] :is(.primary-button,.primary-btn,.btn-primary):hover{background:linear-gradient(180deg,var(--fy-600),var(--fy-800))!important}
+html body[data-page] :is(.form-input,select,textarea){background:var(--panel)!important;color:var(--ink)!important;border:1.5px solid var(--line)!important;border-radius:12px!important}
+html body[data-page] :is(a,button,input,select,textarea):focus-visible{outline:2px solid var(--fy-600)!important;outline-offset:2px}
+html body[data-page] .timer-progress-ring{stroke:var(--fy-a)!important}
+html body[data-page] .timer-bg-ring{stroke:var(--line)!important}

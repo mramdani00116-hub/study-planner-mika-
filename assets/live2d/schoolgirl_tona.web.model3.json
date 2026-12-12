@@ -1,0 +1,74 @@
+{
+  "Version": 3,
+  "FileReferences": {
+    "Moc": "schoolgirl_tona.moc3",
+    "Textures": [
+      "schoolgirl_tona.4096/texture_00.png"
+    ],
+    "Physics": "schoolgirl_tona.physics3.json",
+    "DisplayInfo": "schoolgirl_tona.cdi3.json",
+    "Expressions": [
+      {
+        "Name": "angry",
+        "File": "exp/angry.exp3.json"
+      },
+      {
+        "Name": "aozameru",
+        "File": "exp/aozameru.exp3.json"
+      },
+      {
+        "Name": "cheek",
+        "File": "exp/cheek.exp3.json"
+      },
+      {
+        "Name": "dia",
+        "File": "exp/dia.exp3.json"
+      },
+      {
+        "Name": "heart",
+        "File": "exp/heart.exp3.json"
+      },
+      {
+        "Name": "jitome",
+        "File": "exp/jitome.exp3.json"
+      },
+      {
+        "Name": "kakkome",
+        "File": "exp/kakkome.exp3.json"
+      },
+      {
+        "Name": "panic",
+        "File": "exp/panic.exp3.json"
+      },
+      {
+        "Name": "sad",
+        "File": "exp/sad.exp3.json"
+      },
+      {
+        "Name": "shirome",
+        "File": "exp/shirome.exp3.json"
+      },
+      {
+        "Name": "smile",
+        "File": "exp/smile.exp3.json"
+      }
+    ]
+  },
+  "Groups": [
+    {
+      "Target": "Parameter",
+      "Name": "EyeBlink",
+      "Ids": [
+        "ParamEyeLOpen",
+        "ParamEyeROpen"
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Name": "LipSync",
+      "Ids": [
+        "ParamMouthOpenY"
+      ]
+    }
+  ]
+}
